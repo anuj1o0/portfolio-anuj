@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.wensity.com/schema/wensity.json",
+  "version": 1,
+  "registry": "https://ui.wensity.com/api/registry",
+  "components": "src/components/wensity",
+  "utils": "src/lib/utils",
+  "tailwind": {
+    "config": "tailwind.config.ts",
+    "css": "src/app/globals.css"
+  },
+  "aliases": {
+    "components": "@/components/wensity",
+    "utils": "@/lib/utils"
+  },
+  "style": {
+    "iconLibrary": "tabler",
+    "radius": "large",
+    "fonts": {
+      "sans": "site",
+      "display": "site",
+      "mono": "system-mono"
+    },
+    "colors": {
+      "light": {
+        "controlSolid": "#24292d",
+        "controlSolidHover": "#2c3237",
+        "controlSolidActive": "#1e2326",
+        "controlSolidForeground": "#ffffff"
+      },
+      "dark": {
+        "controlSolid": "#f5f3ee",
+        "controlSolidHover": "#ffffff",
+        "controlSolidActive": "#e8e4da",
+        "controlSolidForeground": "#151719"
+      }
+    }
+  }
+}
