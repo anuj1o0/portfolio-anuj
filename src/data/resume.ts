@@ -388,14 +388,68 @@ export const SKILL_LAYERS: SkillLayer[] = [
   },
 ];
 
-/**
- * The photo tile in "At a glance". To show your own favourite shot, put the
- * image in public/images/ and point `src` at it; caption and place are optional.
- */
-export const PHOTO: { src: string; alt: string; caption?: string; place?: string } = {
-  src: "/images/anuj.jpg",
-  alt: "Anuj Srivastava outdoors in the hills",
+export type Photo = { src: string; thumb: string; w: number; h: number; alt: string };
+
+/** The slideshow in the photo tile of "At a glance". */
+export const ME_PHOTOS: Photo[] = [
+    { src: "/images/me/me-01.webp", thumb: "/images/me/me-01-sm.webp", w: 1355, h: 1800, alt: "Anuj smiling below a golden Buddha statue" },
+    { src: "/images/me/me-02.webp", thumb: "/images/me/me-02-sm.webp", w: 1800, h: 1350, alt: "Anuj adjusting his glasses against a hillside" },
+    { src: "/images/me/me-03.webp", thumb: "/images/me/me-03-sm.webp", w: 1355, h: 1800, alt: "Anuj at a railing above city lights at night" },
+    { src: "/images/me/me-04.webp", thumb: "/images/me/me-04-sm.webp", w: 1800, h: 1350, alt: "Anuj looking out over hazy hills" },
+    { src: "/images/me/me-05.webp", thumb: "/images/me/me-05-sm.webp", w: 1355, h: 1800, alt: "Anuj waving below a golden Buddha statue" },
+];
+
+export type Trip = {
+  id: string;
+  place: string;
+  region: string;
+  when: string;
+  /** Where the trip's photo stack sits on the "Now" map (map units, off the route). */
+  pin: { x: number; y: number };
+  photos: Photo[];
 };
+
+/** Trips this year. Scenery and group photos; open them from the map. */
+export const TRIPS: Trip[] = [
+  {
+    id: "harsil",
+    place: "Harsil",
+    region: "Uttarakhand",
+    when: "Oct 2026",
+    pin: { x: 885, y: 575 },
+    photos: [
+      { src: "/images/trips/harsil/harsil-01.webp", thumb: "/images/trips/harsil/harsil-01-sm.webp", w: 1800, h: 1355, alt: "A river valley below snow-capped peaks" },
+      { src: "/images/trips/harsil/harsil-03.webp", thumb: "/images/trips/harsil/harsil-03-sm.webp", w: 1800, h: 1355, alt: "Snowy peaks framed by pine trees" },
+      { src: "/images/trips/harsil/harsil-06.webp", thumb: "/images/trips/harsil/harsil-06-sm.webp", w: 1355, h: 1800, alt: "A bridge strung with prayer flags over a mountain stream" },
+      { src: "/images/trips/harsil/harsil-04.webp", thumb: "/images/trips/harsil/harsil-04-sm.webp", w: 1800, h: 1355, alt: "A snow-dusted ridge behind deodar branches" },
+      { src: "/images/trips/harsil/harsil-02.webp", thumb: "/images/trips/harsil/harsil-02-sm.webp", w: 1800, h: 1013, alt: "A wide river valley seen from a hillside café" },
+      { src: "/images/trips/harsil/harsil-07.webp", thumb: "/images/trips/harsil/harsil-07-sm.webp", w: 1800, h: 1355, alt: "Clouds gathering over a snow-capped peak" },
+      { src: "/images/trips/harsil/harsil-08.webp", thumb: "/images/trips/harsil/harsil-08-sm.webp", w: 1800, h: 1355, alt: "A white temple with a golden roof below a forested cliff" },
+      { src: "/images/trips/harsil/harsil-05.webp", thumb: "/images/trips/harsil/harsil-05-sm.webp", w: 1800, h: 1355, alt: "Forested slopes rising to a snowy ridge" },
+      { src: "/images/trips/harsil/harsil-09.webp", thumb: "/images/trips/harsil/harsil-09-sm.webp", w: 1800, h: 1355, alt: "Snow-topped mountains above a pine forest" },
+    ],
+  },
+  {
+    id: "mussoorie",
+    place: "Mussoorie",
+    region: "Uttarakhand",
+    when: "Dec 2026",
+    pin: { x: 1245, y: 800 },
+    photos: [
+      { src: "/images/trips/mussoorie/mussoorie-01.webp", thumb: "/images/trips/mussoorie/mussoorie-01-sm.webp", w: 1800, h: 1350, alt: "The Himalayan range above a sea of haze" },
+      { src: "/images/trips/mussoorie/mussoorie-03.webp", thumb: "/images/trips/mussoorie/mussoorie-03-sm.webp", w: 1800, h: 1350, alt: "Friends on a rocky ledge above the town" },
+      { src: "/images/trips/mussoorie/mussoorie-08.webp", thumb: "/images/trips/mussoorie/mussoorie-08-sm.webp", w: 1800, h: 1355, alt: "Last light over the hills" },
+      { src: "/images/trips/mussoorie/mussoorie-05.webp", thumb: "/images/trips/mussoorie/mussoorie-05-sm.webp", w: 1350, h: 1800, alt: "The group at a Buddhist temple gate" },
+      { src: "/images/trips/mussoorie/mussoorie-04.webp", thumb: "/images/trips/mussoorie/mussoorie-04-sm.webp", w: 1800, h: 1355, alt: "Deodar silhouettes against an orange sunset" },
+      { src: "/images/trips/mussoorie/mussoorie-07.webp", thumb: "/images/trips/mussoorie/mussoorie-07-sm.webp", w: 1800, h: 1350, alt: "Friends at a terrace café in the hills" },
+      { src: "/images/trips/mussoorie/mussoorie-06.webp", thumb: "/images/trips/mussoorie/mussoorie-06-sm.webp", w: 1350, h: 1800, alt: "The sun breaking through cloud between buildings" },
+      { src: "/images/trips/mussoorie/mussoorie-10.webp", thumb: "/images/trips/mussoorie/mussoorie-10-sm.webp", w: 1800, h: 1350, alt: "A night selfie with friends" },
+      { src: "/images/trips/mussoorie/mussoorie-02.webp", thumb: "/images/trips/mussoorie/mussoorie-02-sm.webp", w: 1800, h: 1355, alt: "The sun setting over layered hills" },
+      { src: "/images/trips/mussoorie/mussoorie-09.webp", thumb: "/images/trips/mussoorie/mussoorie-09-sm.webp", w: 1800, h: 1355, alt: "Lights of the valley at night" },
+      { src: "/images/trips/mussoorie/mussoorie-11.webp", thumb: "/images/trips/mussoorie/mussoorie-11-sm.webp", w: 1800, h: 1355, alt: "Watching the sunset from a hilltop shelter" },
+    ],
+  },
+];
 
 /** Roles that flip in the hero line "I build …". */
 export const BUILDS = ["map data pipelines at HERE", "BankXL, a live SaaS", "websites for clients", "tools that save hours"];

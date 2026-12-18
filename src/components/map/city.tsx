@@ -11,6 +11,65 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const fit = (v: View): View => ({ k: v.k, x: clamp(v.x, -520 * v.k, 520 * v.k), y: clamp(v.y, -360 * v.k, 360 * v.k) });
 
 export type Waypoint = { x: number; y: number; year: string; label: string; side?: "up" | "down" };
+/** A trip shown as a little stack of photos on the map; clicking it opens the photos. */
+export type MapTrip = { id: string; x: number; y: number; place: string; when: string; count: number; covers: string[] };
+
+const CARD_W = 104;
+const CARD_H = 126;
+const TILT = [-13, 10, -3];
+
+function TripPin({ trip, onOpen }: { trip: MapTrip; onOpen: (id: string) => void }) {
+  const top = -22 - CARD_H;
+  const cards = trip.covers.slice(0, 3);
+  const month = trip.when.split(" ")[0];
+  return (
+    <g
+      data-trip
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${trip.count} photos from ${trip.place}, ${trip.when}`}
+      onClick={() => onOpen(trip.id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen(trip.id);
+        }
+      }}
+      className="trip-pin cursor-pointer outline-none"
+      style={{ transform: `translate(${trip.x}px, ${trip.y}px)` }}
+    >
+      <ellipse cx="0" cy="4" rx="22" ry="6" fill="black" opacity="0.28" />
+      <circle r="7" className="fill-m-pink stroke-white" strokeWidth="3" />
+      <g className="trip-bob">
+        <line x1="0" y1="-6" x2="0" y2="-24" className="stroke-m-fg" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="3 4" />
+        {cards
+          .map((src, i) => ({ src, i }))
+          .reverse()
+          .map(({ src, i }) => {
+            const front = i === 0;
+            return (
+              <g key={src} className="trip-card" style={{ ["--r" as string]: `${front ? TILT[2] : TILT[i - 1]}deg` }} filter="url(#card-shadow)">
+                <rect x={-CARD_W / 2} y={top} width={CARD_W} height={CARD_H} rx="5" fill="#fbf8f3" />
+                <image href={src} x={-CARD_W / 2 + 7} y={top + 7} width={CARD_W - 14} height={CARD_W - 14} preserveAspectRatio="xMidYMid slice" />
+                {front && (
+                  <text x="0" y={top + CARD_H - 10} textAnchor="middle" fontSize="13" fontWeight="800" fill="#1c1917">
+                    {trip.place} · {month}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        <rect className="trip-ring" x={-CARD_W / 2 - 6} y={top - 6} width={CARD_W + 12} height={CARD_H + 12} rx="10" fill="none" strokeWidth="3" />
+        <g style={{ transform: `translate(${CARD_W / 2 - 4}px, ${top + 4}px)` }}>
+          <circle r="15" className="fill-m-violet stroke-white" strokeWidth="3" />
+          <text y="5" textAnchor="middle" fontSize="13" fontWeight="800" fill="white">
+            {trip.count}
+          </text>
+        </g>
+      </g>
+    </g>
+  );
+}
 
 /** Small seeded random generator so the server and browser draw the same city. */
 function rng(seed: number) {
@@ -73,7 +132,11 @@ export function CityMap({
   className,
   viewBox: fixedViewBox,
   compact = false,
+  trips = [],
+  onTrip,
 }: {
+  trips?: MapTrip[];
+  onTrip?: (id: string) => void;
   points: Waypoint[];
   avatar: string;
   className?: string;
@@ -168,6 +231,8 @@ export function CityMap({
 
   const onPointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
     if (e.button !== 0) return;
+    // Photo stacks are buttons: let the click through instead of starting a drag.
+    if ((e.target as Element).closest("[data-trip]")) return;
     const wasActive = active;
     setActive(true);
     if (e.pointerType !== "mouse" && !wasActive) return;
@@ -213,6 +278,9 @@ export function CityMap({
           <clipPath id="avatar-clip">
             <circle cx={end.x} cy={end.y - 74} r="30" />
           </clipPath>
+          <filter id="card-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="7" stdDeviation="7" floodColor="#000" floodOpacity="0.4" />
+          </filter>
           <filter id="route-glow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="7" />
           </filter>
@@ -322,6 +390,9 @@ export function CityMap({
               </motion.g>
             );
           })}
+
+          {/* Trips this year: photo stacks off the route */}
+          {onTrip && trips.map((t) => <TripPin key={t.id} trip={t} onOpen={onTrip} />)}
 
           {/* You are here */}
           <g>

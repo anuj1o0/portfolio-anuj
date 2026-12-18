@@ -20,12 +20,13 @@ import {
   ISA_COUNTRIES,
   JOURNEY,
   LEETCODE,
-  PHOTO,
+  ME_PHOTOS,
   PROFILE,
   PROJECTS,
   SITES,
   SKILL_LAYERS,
   SOCIALS,
+  TRIPS,
 } from "@/data/resume";
 import { getContributions } from "@/lib/github";
 
@@ -52,7 +53,8 @@ export default async function Page() {
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <Bento
               profile={PROFILE}
-              photo={PHOTO}
+              photos={ME_PHOTOS}
+              trips={TRIPS}
               route={ROUTE}
               current={{ company: CURRENT.company, title: CURRENT.title, team: CURRENT.team, programs: CURRENT.programs }}
               education={EDUCATION}

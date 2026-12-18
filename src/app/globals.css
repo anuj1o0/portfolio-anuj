@@ -951,7 +951,23 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
 @keyframes sg-caret { 50% { opacity: 0; } }
 .sg-caret { animation: sg-caret 1s steps(1) infinite; }
 
+/* Trip photo stacks on the map */
+.trip-card {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--r));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.trip-pin:hover .trip-card,
+.trip-pin:focus-visible .trip-card { transform: rotate(calc(var(--r) * 2.4)) translateY(-6px); }
+.trip-ring { stroke: rgb(var(--m-violet)); opacity: 0; transition: opacity 0.2s ease; }
+.trip-pin:focus-visible .trip-ring { opacity: 1; }
+@keyframes trip-bob { 50% { transform: translateY(-7px); } }
+.trip-bob { animation: trip-bob 4.5s ease-in-out infinite; }
+.trip-pin:nth-of-type(2n) .trip-bob { animation-delay: -2.2s; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .trip-bob, .trip-card { animation: none; transition: none; }
   .m-ping, .m-dash, .sg-caret { animation: none; }
 }
