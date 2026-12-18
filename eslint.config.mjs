@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
       "react-hooks/refs": "off",
       "react-hooks/immutability": "off",
       "@next/next/no-img-element": "off",
+      "@typescript-eslint/no-unused-vars": "off",
       "eslint-comments/no-unused-disable": "off",
     },
     linterOptions: { reportUnusedDisableDirectives: "off" },

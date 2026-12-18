@@ -16,21 +16,21 @@
   --color-border-strong: var(--border-strong);
 }
 :root {
-  --background: #fafafa;
+  --background: #f3f1eb;
   --foreground: #0a0a0a;
   --surface: #ffffff;
-  --surface-muted: #f4f4f5;
+  --surface-muted: #ebe8e0;
   --muted: #f4f4f5;
   --muted-foreground: #52525b;
   --border: rgba(10, 10, 10, 0.08);
   --border-strong: rgba(10, 10, 10, 0.16);
 }
 .dark {
-  --background: #0a0a0b;
+  --background: #080a0e;
   --foreground: #f5f5f6;
-  --surface: #111113;
-  --surface-muted: #18181b;
-  --muted: #1c1c1f;
+  --surface: #10141b;
+  --surface-muted: #161b24;
+  --muted: #1a202a;
   --muted-foreground: #a1a1aa;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
@@ -767,136 +767,174 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
   }
 }
 /* ── End Wensity Primitive Tokens ── */
-
-/* ═════════════════ Studio design system ═════════════════
-   Dark first. Colours are RGB triplets so utilities can apply opacity. */
+/* ═════════════════ Map design system ═════════════════
+   The site reads like a navigation map: a paper map by day, a night drive in
+   dark mode. Tokens are RGB triplets so Tailwind can apply opacity. */
 :root {
-  --s-bg: 250 250 250;
-  --s-fg: 10 10 11;
-  --s-mute: 82 82 91;
-  --s-shell: 234 234 236;
-  --s-panel: 255 255 255;
-  --s-line: 0 0 0;
-  --s-red: 205 28 24;
+  --m-bg: 243 241 235;
+  --m-fg: 17 21 28;
+  --m-mute: 88 97 112;
+  --m-panel: 255 255 255;
+  --m-raise: 249 248 244;
+  --m-line: 17 24 39;
+  --m-route: 10 132 255;
+  --m-road: 255 255 255;
+  --m-casing: 214 208 196;
+  --m-block: 232 228 218;
+  --m-water: 184 214 236;
+  --m-park: 203 228 199;
+  --m-sign: 0 110 56;
+  --m-amber: 217 119 6;
 }
 .dark {
-  --s-bg: 10 10 11;
-  --s-fg: 245 245 246;
-  --s-mute: 161 161 170;
-  --s-shell: 3 3 4;
-  --s-panel: 12 12 13;
-  --s-line: 255 255 255;
+  --m-bg: 8 10 14;
+  --m-fg: 236 240 245;
+  --m-mute: 138 148 164;
+  --m-panel: 14 18 25;
+  --m-raise: 20 25 34;
+  --m-line: 255 255 255;
+  --m-route: 56 189 248;
+  --m-road: 34 41 54;
+  --m-casing: 22 27 37;
+  --m-block: 15 19 27;
+  --m-water: 10 26 43;
+  --m-park: 13 30 25;
+  --m-sign: 0 122 61;
+  --m-amber: 251 191 36;
 }
 
 @theme inline {
-  --color-s-bg: rgb(var(--s-bg));
-  --color-s-fg: rgb(var(--s-fg));
-  --color-s-mute: rgb(var(--s-mute));
-  --color-s-shell: rgb(var(--s-shell));
-  --color-s-panel: rgb(var(--s-panel));
-  --color-s-line: rgb(var(--s-line));
-  --color-s-red: rgb(var(--s-red));
-  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-satoshi: "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Cabinet Grotesk", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-m-bg: rgb(var(--m-bg));
+  --color-m-fg: rgb(var(--m-fg));
+  --color-m-mute: rgb(var(--m-mute));
+  --color-m-panel: rgb(var(--m-panel));
+  --color-m-raise: rgb(var(--m-raise));
+  --color-m-line: rgb(var(--m-line));
+  --color-m-route: rgb(var(--m-route));
+  --color-m-road: rgb(var(--m-road));
+  --color-m-casing: rgb(var(--m-casing));
+  --color-m-block: rgb(var(--m-block));
+  --color-m-water: rgb(var(--m-water));
+  --color-m-park: rgb(var(--m-park));
+  --color-m-sign: rgb(var(--m-sign));
+  --color-m-amber: rgb(var(--m-amber));
+  --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-overpass-mono), ui-monospace, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    background: rgb(var(--s-bg));
-    color: rgb(var(--s-fg));
-    font-family: var(--font-satoshi);
+    background: rgb(var(--m-bg));
+    color: rgb(var(--m-fg));
+    font-family: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
     overflow-x: hidden;
   }
   ::selection {
-    background: rgb(205 28 24 / 0.35);
+    background: rgb(var(--m-route) / 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--m-route));
+    outline-offset: 2px;
   }
 }
 
-/* Metallic headline text */
-.metal-text {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f1f1 34%, #b9b9b9 72%, #8a8a8a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-:root:not(.dark) .metal-text {
-  background-image: linear-gradient(180deg, #0a0a0b 0%, #27272a 55%, #63636b 100%);
-}
+/* Hairlines */
+.m-hair { border-color: rgb(var(--m-line) / 0.09); }
+.m-hair-strong { border-color: rgb(var(--m-line) / 0.16); }
 
-/* Glossy red primary button */
-.btn-gloss {
-  position: relative;
-  color: #fff;
-  background:
-    radial-gradient(80% 90% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 70%),
-    radial-gradient(130% 150% at 50% -10%, #f15a45 0%, #cd1c18 45%, #b31614 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 0 0 1px rgba(241, 90, 69, 0.3),
-    0 0 0 1px rgba(0, 0, 0, 0.45),
-    0 2px 6px rgba(0, 0, 0, 0.3),
-    0 14px 28px -10px rgba(205, 28, 24, 0.55);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s;
-}
-.btn-gloss:hover { filter: brightness(1.08); transform: translateY(-1px); }
-.btn-gloss:active { transform: translateY(0) scale(0.98); }
-.btn-gloss:disabled { filter: saturate(0.6) brightness(0.85); transform: none; }
-
-/* Hairline secondary button */
-.btn-ghost {
-  background: rgb(var(--s-line) / 0.04);
-  box-shadow: inset 0 0 0 1px rgb(var(--s-line) / 0.1), inset 0 1px 0 rgb(var(--s-line) / 0.06);
-  transition: background 0.25s, box-shadow 0.25s;
-}
-.btn-ghost:hover { background: rgb(var(--s-line) / 0.08); box-shadow: inset 0 0 0 1px rgb(var(--s-line) / 0.18); }
-
-/* Double-bezel surfaces: a shell with a hairline, holding a raised panel */
-.bezel {
-  background: rgb(var(--s-shell));
-  border: 1px solid rgb(var(--s-line) / 0.07);
+/* Raised map panel */
+.m-panel {
+  background: rgb(var(--m-panel));
+  border: 1px solid rgb(var(--m-line) / 0.09);
   border-radius: 22px;
-  padding: 3px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.25);
 }
-.bezel-inner {
-  background: rgb(var(--s-panel));
-  border: 1px solid rgb(var(--s-line) / 0.075);
-  border-radius: 19px;
-  box-shadow: inset 0 1px 0 rgb(var(--s-line) / 0.04);
-}
-:root:not(.dark) .bezel { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -18px rgba(0, 0, 0, 0.18); }
-
-/* Glossy red tile for the active dock icon and the logo mark */
-.tile-red {
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
-    linear-gradient(160deg, #f0533f 0%, #d42420 45%, #a5110f 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -18px 40px rgba(80, 0, 0, 0.35),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-.emboss {
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.5)) drop-shadow(0 6px 10px rgba(70, 0, 0, 0.45));
+.dark .m-panel {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -30px rgb(0 0 0 / 0.8);
 }
 
-.s-hairline { border-color: rgb(var(--s-line) / 0.08); }
-.s-dots {
-  background-image: radial-gradient(rgb(var(--s-line) / 0.09) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* Floating glass, like map overlays */
+.m-glass {
+  background: rgb(var(--m-panel) / 0.78);
+  border: 1px solid rgb(var(--m-line) / 0.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.35);
+}
+
+/* Primary: the route colour, like a "Go" button */
+.m-go {
+  background: rgb(var(--m-route));
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(var(--m-route) / 0.4), 0 8px 24px -8px rgb(var(--m-route) / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.25);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.dark .m-go { color: #04121c; }
+.m-go:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.m-go:active { transform: translateY(0) scale(0.98); }
+.m-go:disabled { filter: saturate(0.5); transform: none; }
+
+.m-ghost {
+  background: rgb(var(--m-line) / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(var(--m-line) / 0.12);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.m-ghost:hover { background: rgb(var(--m-line) / 0.08); box-shadow: inset 0 0 0 1px rgb(var(--m-line) / 0.2); }
+
+/* Small uppercase map labels */
+.m-label {
+  font-family: var(--font-overpass-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Green highway sign */
+.m-sign {
+  background: linear-gradient(180deg, rgb(var(--m-sign)) 0%, rgb(var(--m-sign) / 0.92) 100%);
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 3px rgb(var(--m-sign)), inset 0 0 0 5px rgb(255 255 255 / 0.92),
+    0 18px 30px -18px rgb(0 0 0 / 0.6);
+}
+
+/* Lane markings */
+.m-lane {
+  background-image: repeating-linear-gradient(180deg, rgb(var(--m-amber)) 0 22px, transparent 22px 44px);
+}
+.m-lane-x {
+  background-image: repeating-linear-gradient(90deg, rgb(var(--m-line) / 0.5) 0 14px, transparent 14px 28px);
+}
+
+/* Faint map grid for section backgrounds */
+.m-grid {
+  background-image: linear-gradient(rgb(var(--m-line) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--m-line) / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-@keyframes s-caret { 50% { opacity: 0; } }
-.s-caret { animation: s-caret 1s steps(1) infinite; }
+@keyframes m-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.m-ping { animation: m-ping 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+@keyframes m-dash { to { stroke-dashoffset: -40; } }
+.m-dash { animation: m-dash 1.6s linear infinite; }
+
+@keyframes m-caret { 50% { opacity: 0; } }
+.m-caret { animation: m-caret 1s steps(1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .s-caret { animation: none; }
+  .m-ping, .m-dash, .m-caret { animation: none; }
 }

@@ -1,84 +1,103 @@
-import { Achievements } from "@/components/studio/achievements";
-import { GitHubActivity } from "@/components/studio/activity";
-import { ContactCard, FooterLine } from "@/components/studio/contact";
-import { Dock, TopBar } from "@/components/studio/dock";
-import { ExperienceStory } from "@/components/studio/experience";
-import { Ide } from "@/components/studio/ide";
-import { DynamicIsland } from "@/components/studio/island";
-import { Block, PortfolioHead } from "@/components/studio/primitives";
-import { ProfileBento } from "@/components/studio/profile";
-import { ProjectGrid } from "@/components/studio/projects";
-import { Websites } from "@/components/studio/websites";
+import { BankXLFeature } from "@/components/map/bankxl";
+import type { Waypoint } from "@/components/map/city";
+import { Arrival, Contact } from "@/components/map/contact";
+import { Drive, RoadBanner } from "@/components/map/drive";
+import { Hero } from "@/components/map/hero";
+import { SkillLayers } from "@/components/map/layers";
+import { NavBar } from "@/components/map/navbar";
+import { Places } from "@/components/map/places";
+import { CommitTraffic, Gantry } from "@/components/map/signs";
+import { Toaster } from "@/components/map/toast";
+import { Section, SectionHead } from "@/components/map/ui";
+import { Websites } from "@/components/map/websites";
 import {
   ACHIEVEMENTS,
   CONTACT_NOTE,
-  CURRENT,
-  EDUCATION,
-  FLAPS,
+  DIRECTIONS,
   GITHUB_USER,
-  IDE_FILES,
-  LEETCODE,
+  ISA_COUNTRIES,
+  JOURNEY,
   PROFILE,
   PROJECTS,
-  ROLES,
   SITES,
+  SKILL_LAYERS,
   SOCIALS,
-  TERMINAL,
 } from "@/data/resume";
 import { getContributions } from "@/lib/github";
 
+// The hero map's route, one waypoint per stop on the journey (viewBox units).
+const ROUTE: Waypoint[] = [
+  { x: 780, y: 850, year: "2022", label: "Bennett University", side: "down" },
+  { x: 905, y: 700, year: "2023", label: "First client site", side: "up" },
+  { x: 1060, y: 610, year: "2024", label: "Amazon ML", side: "down" },
+  { x: 1165, y: 452, year: "2025", label: "HERE intern", side: "up" },
+  { x: 1320, y: 575, year: "2026", label: "Graduated", side: "down" },
+  { x: 1390, y: 335, year: "2026", label: "SE II, HERE" },
+];
+
+const READOUTS = [
+  { value: "90+ hrs", label: "saved a month at HERE" },
+  { value: "650+", label: "LeetCode problems" },
+  { value: "9.15", label: "CGPA, B.Tech" },
+];
+
 export default async function Page() {
   const activity = await getContributions(GITHUB_USER);
+  const [bankxl, ...others] = PROJECTS;
+  const road = JOURNEY.map((s) => `${s.place.toUpperCase()} ${s.date.slice(-4)}`).join("   ·   ");
 
   return (
-    <main className="font-satoshi min-h-screen bg-s-bg font-medium text-s-fg antialiased">
-      <DynamicIsland />
-      <TopBar name={PROFILE.name} location={PROFILE.location} timeZone={PROFILE.timeZone} tzLabel={PROFILE.tzLabel} />
+    <>
+      <NavBar name={PROFILE.name} email={PROFILE.email} resume={PROFILE.resume} socials={SOCIALS} />
+      <main className="overflow-x-clip">
+        <Hero profile={PROFILE} socials={SOCIALS} directions={DIRECTIONS} points={ROUTE} readouts={READOUTS} />
 
-      <section id="about" className="scroll-mt-6 pb-10 pt-8 md:pt-10">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <ProfileBento profile={PROFILE} socials={SOCIALS} flaps={FLAPS} current={CURRENT} education={EDUCATION} leetcode={LEETCODE} />
-        </div>
-      </section>
+        <Section id="work">
+          <SectionHead n="01" label="Projects" title="Places I've built." note="Products and experiments, from a live SaaS to a facial emotion model." />
+          <BankXLFeature project={bankxl} />
+          <Places projects={others} />
+        </Section>
 
-      <Block id="work">
-        <PortfolioHead index="01" label="Projects" title="Selected projects" note="Open a project to read the full case study." />
-        <ProjectGrid projects={PROJECTS} />
-      </Block>
+        <Section id="websites" className="bg-m-raise/50">
+          <SectionHead n="02" label="Street view" title="Websites I've built." note="Hover a window to scroll the whole page." />
+          <Websites sites={SITES} />
+        </Section>
 
-      <Block id="websites">
-        <PortfolioHead
-          index="02"
-          label="Websites"
-          title="Websites I've built"
-          note="Sites I've designed and built, for my own products and as concepts. Hover the stack to fan it out."
-        />
-        <Websites sites={SITES} />
-      </Block>
+        <Section id="journey">
+          <SectionHead n="03" label="Journey" title="The drive so far." note="From my first year at university to full time at HERE. Scroll to drive." />
+          <RoadBanner text={road} />
+          <div className="mt-12">
+            <Drive stops={JOURNEY} isa={ISA_COUNTRIES} />
+          </div>
+        </Section>
 
-      <Block id="experience">
-        <PortfolioHead index="03" label="Experience" title="Where I've worked" note="Engineering roles first, then freelance work." />
-        <ExperienceStory roles={ROLES} />
-      </Block>
+        <Section id="skills" className="bg-m-raise/50">
+          <SectionHead n="04" label="Skills" title="Map layers." note="What I work with, grouped by district. Switch layers off to focus." />
+          <SkillLayers layers={SKILL_LAYERS} />
+          {activity && activity.days.length > 0 && <CommitTraffic days={activity.days} total={activity.total} user={GITHUB_USER} />}
+        </Section>
 
-      <Block id="skills">
-        <PortfolioHead index="04" label="Skills" title="Skills and tools" note="Open a file in the editor to look around." />
-        <Ide files={IDE_FILES} terminal={TERMINAL} />
-        {activity && activity.days.length > 0 && <GitHubActivity days={activity.days} total={activity.total} user={GITHUB_USER} />}
-      </Block>
+        <Section id="achievements">
+          <SectionHead n="05" label="Achievements" title="Signs along the way." />
+          <Gantry items={ACHIEVEMENTS} />
+        </Section>
 
-      <Block id="achievements">
-        <PortfolioHead index="05" label="Achievements" title="Achievements" />
-        <Achievements items={ACHIEVEMENTS} />
-      </Block>
+        <Section id="contact" className="bg-m-raise/50">
+          <SectionHead n="06" label="Contact" title="Where to next?" />
+          <Contact
+            email={PROFILE.email}
+            phone={PROFILE.phone}
+            resume={PROFILE.resume}
+            note={CONTACT_NOTE}
+            socials={SOCIALS}
+            name={PROFILE.name}
+            city={PROFILE.location}
+          />
+        </Section>
 
-      <Block id="contact">
-        <PortfolioHead index="06" label="Contact" title="Get in touch" />
-        <ContactCard email={PROFILE.email} phone={PROFILE.phone} note={CONTACT_NOTE} socials={SOCIALS} />
-      </Block>
-
-      <FooterLine name={PROFILE.name} />
-      <Dock socials={SOCIALS} email={PROFILE.email} resume={PROFILE.resume} />
-    </main>
+        <Arrival name={PROFILE.name} />
+      </main>
+      <Toaster />
+    </>
   );
 }

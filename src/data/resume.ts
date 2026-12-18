@@ -33,28 +33,13 @@ export const SOCIALS: Social[] = [
 
 export const GITHUB_USER = "anuj1o0";
 
-/** Split-flap board messages, at most 12 characters per row. */
-export const FLAPS: [string, string][] = [
-  ["BUILDING", "ADAS MAPS"],
-  ["SHIPPING", "BANKXL"],
-  ["OPEN FOR", "WEB PROJECTS"],
-  ["BASED IN", "MUMBAI · IN"],
-];
-
 export const CURRENT = {
   company: "HERE Technologies",
   title: "Software Engineer II",
   team: "ADAS map production",
   start: "Jul 2026",
   note: "6+ automotive programs",
-  // Home city and the OEM programs from the resume, placed at their HQ cities.
-  origin: { name: "Mumbai", lon: 72.88, lat: 19.07 },
-  hubs: [
-    { name: "BMW", lon: 11.58, lat: 48.14 },
-    { name: "Continental", lon: 9.73, lat: 52.37 },
-    { name: "GM", lon: -83.05, lat: 42.33 },
-    { name: "Subaru", lon: 139.69, lat: 35.68 },
-  ],
+  programs: ["BMW", "Continental", "GM", "Subaru", "Suzuki"],
 };
 
 export const EDUCATION = {
@@ -165,7 +150,7 @@ export const SITES: Site[] = [
     label: "BankXL",
     title: "Marketing site and app",
     description: "Product site, pricing, guides and the converter app for my own SaaS. Light and dark themes.",
-    image: "/images/sites/bankxl.png",
+    image: "/images/sites/bankxl-full.png",
     url: "https://banlxlai.com",
     kind: "Own product",
   },
@@ -178,154 +163,6 @@ export const SITES: Site[] = [
     url: "https://s8ul-ashy.vercel.app/",
     kind: "Concept",
   },
-];
-
-export type Role = {
-  company: string;
-  href?: string;
-  monogram: string;
-  group: "engineering" | "freelance";
-  title: string;
-  start: string;
-  end: string;
-  location: string;
-  /** Earlier titles at the same company, newest first. */
-  timeline?: { title: string; dates: string }[];
-  highlights: string[];
-  points: { label?: string; text: string }[];
-};
-
-export const ROLES: Role[] = [
-  {
-    company: "HERE Technologies",
-    href: "https://www.here.com",
-    monogram: "HERE",
-    group: "engineering",
-    title: "Software Engineer II",
-    start: "July 2026",
-    end: "Present",
-    location: "Mumbai, India",
-    timeline: [
-      { title: "Software Engineer II", dates: "Jul 2026 — Present" },
-      { title: "Software Development Engineer Intern", dates: "Jul 2025 — Jul 2026" },
-    ],
-    highlights: ["GitLab CI/CD", "Splunk", "AWS S3", "Confluence APIs", "90+ hours saved a month"],
-    points: [
-      {
-        label: "Pipeline automation",
-        text: "Built an end-to-end automation framework for ADAS map production across 6+ automotive programs (BMW, Continental, Subaru, GM-ISA), replacing manual end-of-day reporting and saving 90+ hours a month.",
-      },
-      {
-        label: "Deviation analysis",
-        text: "Developed an automated attribute deviation pipeline on AWS S3 that flags threshold breaches across 4 classification dimensions and produces stakeholder-ready Excel reports, so quality is gated before customer map releases.",
-      },
-      {
-        label: "Root cause analysis",
-        text: "Led 30+ root cause analyses of map attribute deviations across Tier-1 OEM releases (BMW, Continental, Suzuki), separating source defects from software defects across EU and NA regions.",
-      },
-      {
-        label: "Regulatory specifications",
-        text: "Wrote ISA speed limit specifications defining exception rules for 4 countries (Spain, Portugal, Turkey, UK), with vehicle-type fallback logic, for Continental's ADAS map production.",
-      },
-    ],
-  },
-  {
-    company: "Amazon ML Summer School",
-    href: "https://www.amazon.science",
-    monogram: "AM",
-    group: "engineering",
-    title: "Mentee",
-    start: "July 2024",
-    end: "August 2024",
-    location: "Virtual",
-    highlights: ["Deep Learning", "NLP", "Graphical Models", "Dimensionality Reduction"],
-    points: [
-      {
-        label: "Selection",
-        text: "Selected for an intensive mentorship programme from a highly competitive national pool, trained directly by Amazon Applied Scientists.",
-      },
-      {
-        label: "Core ML",
-        text: "Studied Deep Learning, Probabilistic Graphical Models, Dimensionality Reduction and Natural Language Processing.",
-      },
-      {
-        label: "Production ML",
-        text: "Analysed industry practice for building, training and deploying scalable machine learning systems.",
-      },
-    ],
-  },
-  {
-    company: "School of Simple Living",
-    monogram: "SSL",
-    group: "freelance",
-    title: "Web Developer",
-    start: "November 2023",
-    end: "January 2024",
-    location: "Remote",
-    highlights: ["React", "Client work"],
-    points: [
-      {
-        label: "Website",
-        text: "Designed and developed the organisation's website in React, improving its user experience and online presence.",
-      },
-    ],
-  },
-];
-
-export const IDE_FILES = [
-  {
-    name: "languages.ts",
-    code: `// What I write day to day
-export const languages = [
-  "Java",
-  "Python",       // automation and ML
-  "JavaScript",
-  "TypeScript",   // BankXL, this site
-  "SQL",
-] as const;`,
-  },
-  {
-    name: "backend.ts",
-    code: `export const backend = {
-  frameworks: ["FastAPI", "Node.js", "REST APIs"],
-  databases: ["PostgreSQL", "MongoDB", "Supabase"],
-  orm: ["SQLAlchemy"],
-  payments: ["Razorpay"],
-};`,
-  },
-  {
-    name: "frontend.ts",
-    code: `export const frontend = {
-  frameworks: ["React.js", "Next.js"],
-  markup: ["HTML5", "CSS3"],
-  // landing pages, dashboards, SaaS apps
-  ships: ["websites", "web apps"],
-};`,
-  },
-  {
-    name: "devops.ts",
-    code: `export const devops = {
-  pipelines: ["GitLab CI/CD", "GitHub"],
-  // used daily at HERE Technologies
-  platform: ["AWS S3", "Splunk", "Confluence APIs"],
-  testing: ["Unit tests", "Integration tests", "Automated test suites"],
-};`,
-  },
-  {
-    name: "ai.ts",
-    code: `export const ai = {
-  apis: ["Anthropic API", "OpenAI API", "Gemini API"],
-  models: ["CNN", "Deep Learning"],
-  workflow: ["Claude Code", "GitHub Copilot"],
-  practice: ["Prompt engineering", "AI code review", "System context design"],
-};`,
-  },
-];
-
-export const TERMINAL = [
-  { cmd: "whoami", out: ["software engineer II @ HERE technologies · mumbai"] },
-  { cmd: "leetcode --stats", out: ["650+ problems solved", "contest rating 1700+"] },
-  { cmd: "cat now.txt", out: ["running bankxl · building websites for clients"] },
 ];
 
 export type Achievement = { org: string; title: string; metric: string; metricLabel: string; text: string };
@@ -363,3 +200,190 @@ export const ACHIEVEMENTS: Achievement[] = [
 
 export const CONTACT_NOTE =
   "I take on freelance work for websites and web products, and I'm always happy to talk about software. Email is the quickest way to reach me, or send a message from here.";
+
+/** Turn-by-turn lines for the hero's navigation banner. */
+export const DIRECTIONS = [
+  { turn: "straight", text: "Continue on ADAS map production at HERE" },
+  { turn: "right", text: "Ship BankXL updates to paying users" },
+  { turn: "left", text: "Design and build websites for clients" },
+  { turn: "straight", text: "Solve a LeetCode problem or two" },
+] as const;
+
+export type Stop = {
+  id: string;
+  date: string;
+  kind: "education" | "work" | "freelance" | "milestone";
+  place: string;
+  title: string;
+  location: string;
+  summary: string;
+  points?: { label?: string; text: string }[];
+  tags?: string[];
+  stat?: { value: number; decimals?: number; suffix?: string; label: string };
+  href?: string;
+  here?: boolean;
+};
+
+/** The drive: every stop on the way here, oldest first. */
+export const JOURNEY: Stop[] = [
+  {
+    id: "bennett",
+    date: "Sep 2022",
+    kind: "education",
+    place: "Bennett University",
+    title: "B.Tech, Computer Science (AI & ML)",
+    location: "Greater Noida",
+    summary: "Started a computer science degree specialising in artificial intelligence and machine learning.",
+    tags: ["Computer science", "AI & ML"],
+  },
+  {
+    id: "ssl",
+    date: "Nov 2023",
+    kind: "freelance",
+    place: "School of Simple Living",
+    title: "Web Developer, freelance",
+    location: "Remote · Nov 2023 – Jan 2024",
+    summary: "My first client website, designed and built in React, improving the organisation's user experience and online presence.",
+    tags: ["React", "Client work"],
+  },
+  {
+    id: "amazon",
+    date: "Jul 2024",
+    kind: "education",
+    place: "Amazon ML Summer School",
+    title: "Mentee",
+    location: "Virtual · Jul – Aug 2024",
+    summary: "Selected among the top 3,000 students in India and trained by Amazon Applied Scientists.",
+    points: [
+      { text: "Studied deep learning, probabilistic graphical models, dimensionality reduction and NLP." },
+      { text: "Analysed industry practice for building, training and deploying scalable ML systems." },
+    ],
+    tags: ["Deep learning", "NLP", "Graphical models"],
+    href: "https://www.amazon.science",
+  },
+  {
+    id: "here-intern",
+    date: "Jul 2025",
+    kind: "work",
+    place: "HERE Technologies",
+    title: "Software Development Engineer Intern",
+    location: "Mumbai · Jul 2025 – Jul 2026",
+    summary: "Joined the ADAS map production team, working on the automation and quality checks behind map releases for automotive customers.",
+    tags: ["ADAS maps", "Automation"],
+    href: "https://www.here.com",
+  },
+  {
+    id: "graduated",
+    date: "May 2026",
+    kind: "milestone",
+    place: "Bennett University",
+    title: "Graduated, B.Tech CSE (AI & ML)",
+    location: "Greater Noida",
+    summary: "Finished the degree with a 9.15 CGPA.",
+    stat: { value: 9.15, decimals: 2, label: "CGPA" },
+  },
+  {
+    id: "here",
+    date: "Jul 2026",
+    kind: "work",
+    place: "HERE Technologies",
+    title: "Software Engineer II",
+    location: "Mumbai · Jul 2026 – present",
+    summary: "Full-time on ADAS map production. What I've built at HERE:",
+    points: [
+      {
+        label: "Pipeline automation",
+        text: "An end-to-end automation framework for ADAS map production across 6+ automotive programs (BMW, Continental, Subaru, GM-ISA), replacing manual end-of-day reporting and saving 90+ hours a month.",
+      },
+      {
+        label: "Deviation analysis",
+        text: "An attribute deviation pipeline on AWS S3 that flags threshold breaches across 4 classification dimensions and produces stakeholder-ready Excel reports, gating quality before customer map releases.",
+      },
+      {
+        label: "Root cause analysis",
+        text: "Led 30+ root cause analyses of map attribute deviations across Tier-1 OEM releases (BMW, Continental, Suzuki), separating source defects from software defects across EU and NA regions.",
+      },
+      {
+        label: "Regulatory specifications",
+        text: "Wrote ISA speed limit specifications with exception rules for 4 countries and vehicle-type fallback logic, for Continental's ADAS map production.",
+      },
+    ],
+    tags: ["GitLab CI/CD", "Splunk", "AWS S3", "Confluence APIs"],
+    href: "https://www.here.com",
+    here: true,
+  },
+];
+
+/** Countries covered by the ISA speed limit specifications. */
+export const ISA_COUNTRIES = ["ES", "PT", "TR", "UK"];
+
+export type Skill = { name: string; used?: string };
+export type SkillLayer = { id: string; label: string; color: string; skills: Skill[] };
+
+/** Skills as map layers. "used" only names places the resume puts them. */
+export const SKILL_LAYERS: SkillLayer[] = [
+  {
+    id: "languages",
+    label: "Languages",
+    color: "#38bdf8",
+    skills: [
+      { name: "Python", used: "MoodSync" },
+      { name: "TypeScript", used: "BankXL, this site" },
+      { name: "JavaScript" },
+      { name: "Java" },
+      { name: "SQL", used: "StockSwabhava" },
+    ],
+  },
+  {
+    id: "frontend",
+    label: "Frontend",
+    color: "#a78bfa",
+    skills: [
+      { name: "Next.js", used: "BankXL, this site" },
+      { name: "React", used: "StockSwabhava, QuillSense, client sites" },
+      { name: "HTML5" },
+      { name: "CSS3" },
+      { name: "Tailwind CSS", used: "This site" },
+    ],
+  },
+  {
+    id: "backend",
+    label: "Backend & data",
+    color: "#34d399",
+    skills: [
+      { name: "FastAPI", used: "StockSwabhava" },
+      { name: "Node.js", used: "QuillSense" },
+      { name: "PostgreSQL", used: "StockSwabhava" },
+      { name: "SQLAlchemy", used: "StockSwabhava" },
+      { name: "Supabase", used: "BankXL" },
+      { name: "MongoDB" },
+      { name: "Razorpay", used: "BankXL billing" },
+    ],
+  },
+  {
+    id: "platform",
+    label: "Cloud & tooling",
+    color: "#fbbf24",
+    skills: [
+      { name: "AWS S3", used: "HERE Technologies" },
+      { name: "GitLab CI/CD", used: "HERE Technologies" },
+      { name: "Splunk", used: "HERE Technologies" },
+      { name: "Confluence APIs", used: "HERE Technologies" },
+      { name: "Git & GitHub" },
+      { name: "Automated tests", used: "StockSwabhava" },
+    ],
+  },
+  {
+    id: "ai",
+    label: "AI & ML",
+    color: "#f472b6",
+    skills: [
+      { name: "Claude API", used: "BankXL" },
+      { name: "Gemini API", used: "BankXL" },
+      { name: "OpenAI API", used: "QuillSense" },
+      { name: "TensorFlow", used: "MoodSync" },
+      { name: "CNNs", used: "MoodSync" },
+      { name: "Claude Code" },
+    ],
+  },
+];

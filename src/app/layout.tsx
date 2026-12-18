@@ -1,10 +1,12 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import { PROFILE } from "@/data/resume";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { Overpass, Overpass_Mono } from "next/font/google";
 import "./globals.css";
 
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
+// Overpass is based on Highway Gothic, the lettering on road signs.
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", weight: ["400", "500", "600", "700", "800", "900"] });
+const overpassMono = Overpass_Mono({ subsets: ["latin"], variable: "--font-overpass-mono", weight: ["400", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.url),
@@ -26,21 +28,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#080a0e" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f1eb" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={mono.variable}>
-      <head>
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=cabinet-grotesk@500,700,800&display=swap"
-        />
-      </head>
+    <html lang="en" suppressHydrationWarning className={`${overpass.variable} ${overpassMono.variable}`}>
       <body className="min-h-screen antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           {children}
