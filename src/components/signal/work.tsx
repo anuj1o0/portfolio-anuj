@@ -90,7 +90,7 @@ function ConverterDemo() {
               multiple={false}
               maxFiles={1}
               maxSize={25 * 1024 * 1024}
-              color="rgb(var(--m-violet))"
+              className="fu-soft max-w-none"
               buttonLabel="Choose a statement PDF"
               description="or drop it here. This demo runs in your browser; nothing is uploaded."
               onUpload={simulate}

@@ -951,6 +951,21 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
 @keyframes sg-caret { 50% { opacity: 0; } }
 .sg-caret { animation: sg-caret 1s steps(1) infinite; }
 
+/* Soft file uploader: a quiet tinted dropzone instead of the shipped solid fill.
+   Unlayered, so these win over the component's Tailwind utilities. */
+.fu-soft {
+  --fu-color: rgb(var(--m-line) / 0.025) !important;
+  --fu-color-active: rgb(var(--m-violet) / 0.08) !important;
+  --fu-color-ring: rgb(var(--m-violet) / 0.25) !important;
+}
+.fu-soft .group.rounded-lg { box-shadow: inset 0 0 0 1px rgb(var(--m-line) / 0.08); }
+.fu-soft .rounded-lg .border-dashed { border-color: rgb(var(--m-line) / 0.2); }
+.fu-soft .group.rounded-lg:hover .border-dashed,
+.fu-soft .group\/add:hover .border-dashed { border-color: rgb(var(--m-violet) / 0.6); }
+.fu-soft .group.rounded-lg > * .text-white, .fu-soft .group.rounded-lg > .text-white { color: rgb(var(--m-fg)); }
+.fu-soft .group.rounded-lg p.text-white { color: rgb(var(--m-mute)); }
+.fu-soft .group.rounded-lg .bg-white { background: rgb(var(--m-fg)); color: rgb(var(--m-bg)); }
+
 /* Trip photo stacks on the map */
 .trip-card {
   transform-box: fill-box;
