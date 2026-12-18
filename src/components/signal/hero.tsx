@@ -4,15 +4,15 @@ import { BrandIcon } from "@/components/icons";
 import { CoolButton } from "@/components/wensity/cool-button";
 import { CopyButton } from "@/components/wensity/copy-button";
 import { MorphingShapeBackground } from "@/components/wensity/morphing-shape-background";
-import { TextChromaReveal } from "@/components/wensity/text-chroma-reveal";
 import { TextWordFlip } from "@/components/wensity/text-word-flip";
 import { UnderlineAnimation } from "@/components/wensity/underline-animation";
-import type { Social } from "@/data/resume";
+import type { Photo, Social } from "@/data/resume";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Gallery } from "./gallery";
 import { useNotify } from "./toasts";
-import { EASE, SPECTRUM, useLocalTime } from "./ui";
+import { EASE, useLocalTime } from "./ui";
 
 function Rise({ children, delay, className }: { children: ReactNode; delay: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -37,24 +37,155 @@ function LiveClock({ timeZone, label }: { timeZone: string; label: string }) {
   );
 }
 
-const NAME = "font-display font-bold leading-[0.84] tracking-[-0.06em] text-[clamp(4.2rem,15.5vw,12.5rem)]";
+/**
+ * Letters swell (bolder, wider, warmer) as the cursor nears them, using the
+ * display font's weight and width axes. A single wave runs across the name on
+ * load so touch visitors see it too. Off for reduced motion.
+ */
+function useLiveType(rootRef: React.RefObject<HTMLElement | null>) {
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || reduce) return;
+    const glyphs = Array.from(root.querySelectorAll<HTMLElement>("[data-glyph]"));
+    let frame = 0;
+    let wave = 0;
+    let px = -1e5;
+    let py = -1e5;
+
+    const paint = () => {
+      frame = 0;
+      const radius = Math.max(150, root.getBoundingClientRect().width * 0.17);
+      for (const g of glyphs) {
+        const r = g.getBoundingClientRect();
+        const t = Math.max(0, 1 - Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2)) / radius);
+        g.style.setProperty("--t", (t * t * (3 - 2 * t)).toFixed(3));
+      }
+    };
+    const aim = (x: number, y: number) => {
+      px = x;
+      py = y;
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      cancelAnimationFrame(wave);
+      aim(e.clientX, e.clientY);
+    };
+    const onLeave = () => aim(-1e5, -1e5);
+
+    const start = performance.now() + 1100;
+    const sweep = (now: number) => {
+      const p = (now - start) / 1500;
+      if (p > 1) return aim(-1e5, -1e5);
+      if (p >= 0) {
+        const b = root.getBoundingClientRect();
+        aim(b.left + p * b.width * 1.1, b.top + b.height * 0.5);
+      }
+      wave = requestAnimationFrame(sweep);
+    };
+    wave = requestAnimationFrame(sweep);
+
+    root.addEventListener("pointermove", onMove);
+    root.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(wave);
+      root.removeEventListener("pointermove", onMove);
+      root.removeEventListener("pointerleave", onLeave);
+    };
+  }, [rootRef, reduce]);
+}
+
+function Glyphs({ text, offset = 0 }: { text: string; offset?: number }) {
+  return (
+    <>
+      {Array.from(text).map((ch, i) => (
+        <span key={i} data-glyph className="sg-glyph" style={{ ["--i" as string]: i + offset }}>
+          {ch}
+        </span>
+      ))}
+    </>
+  );
+}
+
+const TILT = [-9, 7];
+
+/** A small stack of polaroids. Drag it around (it springs back) or click to see them all. */
+function Polaroids({ photos, caption, onOpen }: { photos: Photo[]; caption: string; onOpen: () => void }) {
+  const dragged = useRef(false);
+  const [canDrag, setCanDrag] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const sync = () => setCanDrag(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const [front, ...back] = photos;
+  if (!front) return null;
+  return (
+    <motion.button
+      type="button"
+      aria-label={`Open ${photos.length} photos of me`}
+      onClick={() => {
+        if (!dragged.current) onOpen();
+      }}
+      drag={canDrag}
+      dragSnapToOrigin
+      dragElastic={0.35}
+      onDragStart={() => (dragged.current = true)}
+      onDragEnd={() => setTimeout(() => (dragged.current = false), 0)}
+      whileDrag={{ scale: 1.06, rotate: 0, cursor: "grabbing" }}
+      initial={{ opacity: 0, y: 40, rotate: 14 }}
+      animate={{ opacity: 1, y: 0, rotate: 5 }}
+      transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.7 }}
+      className="sg-polaroids group relative block aspect-[5/6] w-32 select-none outline-none sm:w-36 lg:w-[160px] [@media(pointer:fine)]:cursor-grab xl:w-[190px]"
+    >
+      {back.slice(0, 2).map((p, i) => (
+        <span key={p.src} className="sg-polaroid absolute inset-0" style={{ ["--r" as string]: `${TILT[i]}deg` }} aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.thumb} alt="" draggable={false} className="aspect-square w-full object-cover" />
+        </span>
+      ))}
+      <span className="sg-polaroid absolute inset-0" style={{ ["--r" as string]: "0deg" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={front.thumb} alt={front.alt} draggable={false} className="aspect-square w-full object-cover" />
+        <span className="mt-2 block text-center font-display text-[13px] font-bold leading-tight text-stone-800 xl:text-[14px]">{caption}</span>
+      </span>
+      <span className="pointer-events-none absolute -right-2 -top-2 grid size-7 place-items-center rounded-full border-2 border-white bg-m-violet text-[12px] font-extrabold text-white shadow-lg">
+        {photos.length}
+      </span>
+    </motion.button>
+  );
+}
 
 /**
- * An editorial masthead: the name set huge and painted in by a chroma sweep,
- * a short first-person intro tucked beside it, and plain text links.
+ * An editorial masthead: the name set huge in letters that react to the cursor,
+ * a plain-words intro beside it, a polaroid stack of me, and a strip of proof.
  */
 export function Hero({
   profile,
   socials,
   builds,
-  headline,
+  intro,
+  proof,
+  photos,
+  photoCaption,
 }: {
-  profile: { firstName: string; lastName: string; status: string; location: string; email: string; resume: string; avatar: string; timeZone: string; tzLabel: string };
+  profile: { firstName: string; lastName: string; status: string; location: string; email: string; resume: string; timeZone: string; tzLabel: string };
   socials: Social[];
   builds: string[];
-  headline: string;
+  intro: string;
+  proof: string[];
+  photos: Photo[];
+  photoCaption: string;
 }) {
   const notify = useNotify();
+  const nameRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  useLiveType(nameRef);
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -68,8 +199,9 @@ export function Hero({
         ]}
       />
       <div className="sg-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(70%_60%_at_70%_20%,black,transparent)]" />
+      <Gallery albums={[{ id: "me", title: "Off the clock", photos }]} open={open} onClose={() => setOpen(null)} />
 
-      <div className="mx-auto max-w-6xl px-5 pb-14 pt-28 md:px-8 md:pb-20 md:pt-36">
+      <div className="mx-auto max-w-6xl px-5 pt-28 md:px-8 md:pt-36">
         <Rise delay={0} className="sg-label flex items-center justify-between gap-4 text-m-mute">
           <span className="flex items-center gap-2.5">
             <span className="relative flex size-2">
@@ -83,41 +215,41 @@ export function Hero({
           </span>
         </Rise>
 
-        <div className="mt-8 grid gap-x-12 md:mt-10 lg:grid-cols-[auto_1fr]">
-          <h1 className={`${NAME} text-m-fg`}>
-            <span className="sr-only">
-              {profile.firstName} {profile.lastName}
-            </span>
-            <span aria-hidden className="block">
-              <TextChromaReveal as="span" text={profile.firstName} colors={SPECTRUM} duration={1.3} />
-            </span>
-          </h1>
+        <div className="relative mt-8 md:mt-10">
+          <div ref={nameRef} className="grid gap-x-10 lg:grid-cols-[auto_1fr]">
+            <h1 className="sg-name text-m-fg">
+              <span className="sr-only">
+                {profile.firstName} {profile.lastName}
+              </span>
+              <span aria-hidden className="block">
+                <Glyphs text={profile.firstName} />
+              </span>
+            </h1>
+            <div aria-hidden className="sg-name text-m-fg lg:col-span-2 lg:row-start-2">
+              <Glyphs text={profile.lastName} offset={profile.firstName.length} />
+              <span className="sg-glyph sg-ink" style={{ ["--i" as string]: profile.firstName.length + profile.lastName.length }}>
+                .
+              </span>
+            </div>
 
-          <div aria-hidden className={`${NAME} text-m-fg lg:col-span-2 lg:row-start-2`}>
-            <TextChromaReveal as="span" text={profile.lastName} colors={SPECTRUM} duration={1.3} delay={0.18} />
-            <span className="sg-ink">.</span>
+            <Rise delay={0.4} className="mt-8 max-w-sm self-end lg:col-start-2 lg:row-start-1 lg:mt-0 lg:pb-3">
+              <p className="text-[14.5px] font-semibold text-m-fg">{profile.status}</p>
+              <p className="mt-1.5 text-[14.5px] leading-relaxed text-m-mute">{intro}</p>
+              <p className="mt-4 font-display text-[1.6rem] font-medium leading-tight tracking-[-0.025em] text-m-fg sm:text-[1.8rem]">
+                I build
+                <span className="block whitespace-nowrap">
+                  <TextWordFlip words={builds} className="font-semibold text-m-violet" />
+                </span>
+              </p>
+            </Rise>
           </div>
 
-          <Rise delay={0.35} className="mt-8 max-w-md self-end lg:col-start-2 lg:row-start-1 lg:mt-0 lg:justify-self-end lg:pb-4">
-            <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={profile.avatar} alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-m-violet/40 ring-offset-2 ring-offset-m-bg" />
-              <p className="text-[14px] leading-snug text-m-mute">
-                <span className="font-semibold text-m-fg">{profile.status}</span>
-                <br />
-                {headline}
-              </p>
-            </div>
-            <p className="mt-5 font-display text-[1.6rem] font-medium leading-tight tracking-[-0.025em] text-m-fg sm:text-[1.85rem]">
-              I build
-              <span className="block whitespace-nowrap">
-                <TextWordFlip words={builds} className="font-semibold text-m-violet" />
-              </span>
-            </p>
-          </Rise>
+          <div className="mt-9 flex justify-center lg:absolute lg:right-2 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2">
+            <Polaroids photos={photos} caption={photoCaption} onOpen={() => setOpen("me")} />
+          </div>
         </div>
 
-        <Rise delay={0.55} className="mt-12 flex flex-col gap-6 border-t m-hair pt-7 md:mt-16 md:flex-row md:items-center md:justify-between">
+        <Rise delay={0.55} className="mt-12 flex flex-col gap-6 border-t m-hair pt-7 md:mt-14 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-3">
             <CoolButton href="#work" className="text-[15px] font-semibold">
               <span className="inline-flex items-center gap-2 whitespace-nowrap">
@@ -146,6 +278,19 @@ export function Hero({
           </ul>
         </Rise>
       </div>
+
+      <Rise delay={0.75} className="sg-marquee-wrap mt-12 border-y m-hair py-4 md:mt-14">
+        <ul className="sg-marquee" aria-label="Highlights">
+          {[0, 1].map((copy) =>
+            proof.map((p) => (
+              <li key={`${copy}-${p}`} aria-hidden={copy === 1 || undefined} className="flex shrink-0 items-center gap-4 pr-4 text-[14px] font-medium text-m-fg/80 md:text-[15px]">
+                <span className="sg-fill size-1.5 rounded-full" />
+                {p}
+              </li>
+            ))
+          )}
+        </ul>
+      </Rise>
     </section>
   );
 }

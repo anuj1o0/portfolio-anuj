@@ -951,6 +951,57 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
 @keyframes sg-caret { 50% { opacity: 0; } }
 .sg-caret { animation: sg-caret 1s steps(1) infinite; }
 
+/* Hero name: variable letters that swell near the cursor (--t: 0..1) */
+.sg-name {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 15.5vw, 12.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+}
+.sg-glyph {
+  --t: 0;
+  display: inline-block;
+  font-variation-settings: "wght" calc(700 + var(--t) * 100), "wdth" calc(92 + var(--t) * 8), "opsz" 96;
+  color: color-mix(in srgb, rgb(var(--m-fg)) calc(100% - var(--t) * 75%), rgb(var(--m-violet)));
+  transform: translateY(calc(var(--t) * -0.04em));
+  transition: font-variation-settings 0.35s cubic-bezier(.2,.7,.2,1), color 0.35s, transform 0.35s cubic-bezier(.2,.7,.2,1);
+  animation: glyph-in 0.9s cubic-bezier(.2,.7,.2,1) backwards;
+  animation-delay: calc(var(--i) * 45ms + 80ms);
+}
+.sg-glyph.sg-ink { color: inherit; }
+@keyframes glyph-in {
+  from { opacity: 0; transform: translateY(0.35em); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Hero polaroids */
+.sg-polaroid {
+  display: block;
+  padding: 7% 7% 0;
+  height: 100%;
+  background: #fbf8f3;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 18px 40px -14px rgb(0 0 0 / 0.55);
+  transform: rotate(var(--r));
+  transition: transform 0.45s cubic-bezier(.2,.7,.2,1);
+}
+.sg-polaroids:hover .sg-polaroid,
+.sg-polaroids:focus-visible .sg-polaroid { transform: rotate(calc(var(--r) * 2)) translateY(-4px); }
+.sg-polaroids:focus-visible { outline: 2px solid rgb(var(--m-violet)); outline-offset: 8px; border-radius: 6px; }
+
+/* Proof strip */
+.sg-marquee-wrap { overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
+.sg-marquee { display: flex; width: max-content; gap: 1rem; animation: marquee 42s linear infinite; }
+.sg-marquee-wrap:hover .sg-marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-glyph { animation: none; transition: none; }
+  .sg-marquee { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .sg-marquee > [aria-hidden] { display: none; }
+}
+
 /* Soft file uploader: a quiet tinted dropzone instead of the shipped solid fill.
    Unlayered, so these win over the component's Tailwind utilities. */
 .fu-soft {

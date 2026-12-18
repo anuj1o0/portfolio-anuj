@@ -47,7 +47,22 @@ export default async function Page() {
     <Toasts>
       <Header name={PROFILE.name} email={PROFILE.email} resume={PROFILE.resume} socials={SOCIALS} />
       <main id="about" className="overflow-x-clip">
-        <Hero profile={PROFILE} socials={SOCIALS} builds={BUILDS} headline="ADAS map production · freelance web developer" />
+        <Hero
+          profile={PROFILE}
+          socials={SOCIALS}
+          builds={BUILDS}
+          intro="I build automation for map production at HERE, and websites and products for clients."
+          proof={[
+            "Software Engineer II at HERE Technologies",
+            "BankXL: live SaaS with paying users",
+            "90+ hours a month saved by automation",
+            "20+ bank statement formats parsed",
+            "9.15 CGPA",
+            "1700+ LeetCode rating · 650+ solved",
+          ]}
+          photos={ME_PHOTOS}
+          photoCaption="Off the clock"
+        />
 
         <section className="relative pb-20 md:pb-28">
           <div className="mx-auto max-w-6xl px-5 md:px-8">

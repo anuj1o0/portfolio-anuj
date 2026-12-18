@@ -180,7 +180,7 @@ export function Bento({
   route: Waypoint[];
   current: { company: string; title: string; team: string; programs: string[] };
   education: { school: string; degree: string; start: string; end: string; cgpa: number };
-  leetcode: { solved: number; rating: number };
+  leetcode: { solved: number; rating: number; handle: string; url: string };
   activity: { days: ActivityDay[]; total: number } | null;
   githubUser: string;
 }) {
@@ -249,20 +249,28 @@ export function Bento({
       </Tile>
 
       <Tile className="sm:col-span-2 lg:col-span-4" delay={0.05}>
-        <div className="flex h-full flex-col justify-between p-5">
-          <TileLabel>LeetCode</TileLabel>
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            <div>
-              <p className="font-display text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-m-fg">
+        <div className="relative flex h-full flex-col overflow-hidden p-5">
+          <span aria-hidden className="pointer-events-none absolute -bottom-10 -right-3 select-none font-mono text-[9rem] font-bold leading-none tracking-[-0.08em] text-m-fg/[0.04]">
+            {"{}"}
+          </span>
+          <div className="flex items-center justify-between gap-3">
+            <TileLabel>LeetCode</TileLabel>
+            <a href={leetcode.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12.5px] font-medium text-m-mute hover:text-m-fg">
+              @{leetcode.handle} <ArrowUpRight className="size-3.5" />
+            </a>
+          </div>
+          <div className="relative mt-auto grid grid-cols-2 pt-8">
+            <div className="pr-4">
+              <p className="font-display text-[3.2rem] font-bold leading-none tracking-[-0.045em] text-m-fg lg:text-[3.4rem]">
                 <NumberTicker value={leetcode.solved} suffix="+" />
               </p>
-              <p className="mt-1.5 text-[13px] text-m-mute">problems solved</p>
+              <p className="mt-2 text-[13px] text-m-mute">problems solved</p>
             </div>
-            <div>
-              <p className="font-display text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-m-fg">
+            <div className="border-l m-hair pl-4">
+              <p className="font-display text-[3.2rem] font-bold leading-none tracking-[-0.045em] text-m-fg lg:text-[3.4rem]">
                 <NumberTicker value={leetcode.rating} suffix="+" format={{ useGrouping: false }} />
               </p>
-              <p className="mt-1.5 text-[13px] text-m-mute">contest rating</p>
+              <p className="mt-2 text-[13px] text-m-mute">contest rating</p>
             </div>
           </div>
         </div>

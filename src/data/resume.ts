@@ -50,7 +50,7 @@ export const EDUCATION = {
   cgpa: 9.15,
 };
 
-export const LEETCODE = { solved: 650, rating: 1700 };
+export const LEETCODE = { solved: 650, rating: 1700, handle: "Anuj_098", url: "https://leetcode.com/Anuj_098/" };
 
 export type ProjectVisual = "bankxl" | "stock" | "quill" | "mood";
 

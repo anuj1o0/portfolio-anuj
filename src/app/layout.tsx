@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", axes: ["wdth", "opsz"] });
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
@@ -18,17 +18,17 @@ export const metadata: Metadata = {
     description: PROFILE.description,
     url: PROFILE.url,
     siteName: PROFILE.name,
-    images: ["/images/anuj.jpg"],
+    images: [{ url: "/images/og.png", width: 1200, height: 630, alt: `${PROFILE.name}, Software Engineer II at HERE Technologies` }],
     locale: "en_IN",
     type: "website",
   },
-  twitter: { card: "summary", title: PROFILE.name, description: PROFILE.description },
+  twitter: { card: "summary_large_image", title: `${PROFILE.name} · Software Engineer`, description: PROFILE.description, images: ["/images/og.png"] },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#06070b" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0b0a" },
     { media: "(prefers-color-scheme: light)", color: "#f6f6f9" },
   ],
 };
