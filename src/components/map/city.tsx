@@ -61,7 +61,19 @@ function useIsNarrow() {
   );
 }
 
-export function CityMap({ points, avatar, className }: { points: Waypoint[]; avatar: string; className?: string }) {
+export function CityMap({
+  points,
+  avatar,
+  className,
+  viewBox: fixedViewBox,
+  compact = false,
+}: {
+  points: Waypoint[];
+  avatar: string;
+  className?: string;
+  viewBox?: string;
+  compact?: boolean;
+}) {
   const reduce = useReducedMotion();
   const svgRef = useRef<SVGSVGElement>(null);
   const inView = useInView(svgRef, { margin: "0px" });
@@ -89,7 +101,7 @@ export function CityMap({ points, avatar, className }: { points: Waypoint[]; ava
     else svg.unpauseAnimations();
   }, [inView, reduce]);
 
-  const viewBox = narrow ? "660 215 920 690" : "0 0 1600 1000";
+  const viewBox = fixedViewBox ?? (narrow ? "660 215 920 690" : "0 0 1600 1000");
 
   return (
     <div className={className}>
@@ -232,16 +244,16 @@ export function CityMap({ points, avatar, className }: { points: Waypoint[]; ava
       </svg>
 
       {/* Map controls */}
-      <div className="absolute bottom-4 right-4 z-10 flex flex-col overflow-hidden rounded-2xl m-glass md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2">
-        <button type="button" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2.2, z + 0.3))} className="grid size-10 place-items-center text-m-fg transition-colors hover:bg-m-line/5">
+      <div className={compact ? "absolute bottom-3 right-3 z-10 flex flex-col overflow-hidden rounded-xl m-glass" : "absolute bottom-4 right-4 z-10 flex flex-col overflow-hidden rounded-2xl m-glass md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2"}>
+        <button type="button" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2.2, z + 0.3))} className="grid size-9 place-items-center text-m-fg transition-colors hover:bg-m-line/5">
           <Plus className="size-4" />
         </button>
         <span className="mx-2 h-px bg-m-line/10" />
-        <button type="button" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.7, z - 0.3))} className="grid size-10 place-items-center text-m-fg transition-colors hover:bg-m-line/5">
+        <button type="button" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.7, z - 0.3))} className="grid size-9 place-items-center text-m-fg transition-colors hover:bg-m-line/5">
           <Minus className="size-4" />
         </button>
         <span className="mx-2 h-px bg-m-line/10" />
-        <button type="button" aria-label="Recenter map" onClick={() => setZoom(1)} className="grid size-10 place-items-center text-m-route transition-colors hover:bg-m-line/5">
+        <button type="button" aria-label="Recenter map" onClick={() => setZoom(1)} className="grid size-9 place-items-center text-m-route transition-colors hover:bg-m-line/5">
           <Navigation2 className="size-4 fill-current" />
         </button>
       </div>

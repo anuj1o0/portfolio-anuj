@@ -1,12 +1,12 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import { PROFILE } from "@/data/resume";
 import type { Metadata, Viewport } from "next";
-import { Overpass, Overpass_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-// Overpass is based on Highway Gothic, the lettering on road signs.
-const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", weight: ["400", "500", "600", "700", "800", "900"] });
-const overpassMono = Overpass_Mono({ subsets: ["latin"], variable: "--font-overpass-mono", weight: ["400", "600", "700"] });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.url),
@@ -28,14 +28,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#080a0e" },
-    { media: "(prefers-color-scheme: light)", color: "#f3f1eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#06070b" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f9" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${overpass.variable} ${overpassMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           {children}

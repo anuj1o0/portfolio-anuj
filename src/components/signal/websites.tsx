@@ -12,7 +12,7 @@ function StreetView({ site, index }: { site: Site; index: number }) {
   return (
     <Reveal delay={index * 0.08} className="min-w-0">
       <article className="group">
-        <a href={site.url} target="_blank" rel="noreferrer" className="m-panel block overflow-hidden" aria-label={`Visit ${site.label} (opens in a new tab)`}>
+        <a href={site.url} target="_blank" rel="noreferrer" className="sg-card sg-glow block overflow-hidden" aria-label={`Visit ${site.label} (opens in a new tab)`}>
           <div className="flex items-center gap-3 border-b m-hair bg-m-raise px-3.5 py-2.5">
             <span className="flex gap-1.5" aria-hidden>
               <span className="size-2.5 rounded-full bg-[#ff5f57]" />
@@ -33,7 +33,7 @@ function StreetView({ site, index }: { site: Site; index: number }) {
               loading="lazy"
               className="absolute inset-0 size-full object-cover object-top transition-[object-position] duration-[6000ms] ease-in-out group-hover:object-bottom"
             />
-            <span className="m-glass absolute bottom-3 right-3 rounded-full px-3 py-1 text-[12px] font-bold text-m-fg opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <span className="sg-glass absolute bottom-3 right-3 rounded-full px-3 py-1 text-[12px] font-bold text-m-fg opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               Visit site ↗
             </span>
           </div>
@@ -41,7 +41,7 @@ function StreetView({ site, index }: { site: Site; index: number }) {
         <div className="mt-4 flex items-start justify-between gap-4 px-1">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-display text-2xl font-black tracking-tight text-m-fg">{site.label}</h3>
+              <h3 className="font-display text-2xl font-bold tracking-tight text-m-fg">{site.label}</h3>
               <span className="rounded-full border m-hair px-2 py-0.5 text-[11.5px] font-bold text-m-mute">{site.kind}</span>
             </div>
             <p className="mt-1.5 text-[14.5px] leading-relaxed text-m-mute">{site.description}</p>
@@ -70,15 +70,15 @@ export function Websites({ sites }: { sites: Site[] }) {
       <Reveal delay={0.16} className="min-w-0">
         <a
           href="#contact"
-          className="group relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-[22px] border-2 border-dashed border-m-line/20 p-6 transition-colors hover:border-m-route/60"
+          className="group relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-[22px] border-2 border-dashed border-m-line/20 p-6 transition-colors hover:border-m-violet/60"
         >
-          <span className="m-grid pointer-events-none absolute inset-0 opacity-70" />
-          <span className="relative m-label text-m-mute">Plot available</span>
+          <span className="sg-dots pointer-events-none absolute inset-0 opacity-80" />
+          <span className="sg-label relative text-m-mute">Open slot</span>
           <span className="relative">
-            <span className="grid size-12 place-items-center rounded-2xl bg-m-route/12 text-m-route transition-transform duration-300 group-hover:rotate-90">
+            <span className="grid size-12 place-items-center rounded-2xl bg-m-violet/12 text-m-violet transition-transform duration-300 group-hover:rotate-90">
               <Plus className="size-6" />
             </span>
-            <span className="mt-4 block font-display text-2xl font-black leading-tight tracking-tight text-m-fg">Your site could go here.</span>
+            <span className="mt-4 block font-display text-2xl font-bold leading-tight tracking-tight text-m-fg">Your site could go here.</span>
             <span className="mt-2 block text-[14.5px] leading-relaxed text-m-mute">
               I design and build landing pages, product sites and web apps for clients. Tell me about yours.
             </span>

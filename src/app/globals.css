@@ -16,21 +16,21 @@
   --color-border-strong: var(--border-strong);
 }
 :root {
-  --background: #f3f1eb;
+  --background: #fafafa;
   --foreground: #0a0a0a;
   --surface: #ffffff;
-  --surface-muted: #ebe8e0;
+  --surface-muted: #f4f4f5;
   --muted: #f4f4f5;
   --muted-foreground: #52525b;
   --border: rgba(10, 10, 10, 0.08);
   --border-strong: rgba(10, 10, 10, 0.16);
 }
 .dark {
-  --background: #080a0e;
+  --background: #0a0a0b;
   --foreground: #f5f5f6;
-  --surface: #10141b;
-  --surface-muted: #161b24;
-  --muted: #1a202a;
+  --surface: #111113;
+  --surface-muted: #18181b;
+  --muted: #1c1c1f;
   --muted-foreground: #a1a1aa;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
@@ -767,40 +767,47 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
   }
 }
 /* ── End Wensity Primitive Tokens ── */
-/* ═════════════════ Map design system ═════════════════
-   The site reads like a navigation map: a paper map by day, a night drive in
-   dark mode. Tokens are RGB triplets so Tailwind can apply opacity. */
+/* ═════════════════ Signal design system ═════════════════
+   Near-black by night, soft paper by day, one spectrum accent
+   (cyan → indigo → violet → pink). Tokens are RGB triplets so Tailwind can
+   apply opacity. The map tile reuses the same tokens. */
 :root {
-  --m-bg: 243 241 235;
-  --m-fg: 17 21 28;
-  --m-mute: 88 97 112;
+  --m-bg: 246 246 249;
+  --m-fg: 12 13 18;
+  --m-mute: 92 97 112;
   --m-panel: 255 255 255;
-  --m-raise: 249 248 244;
-  --m-line: 17 24 39;
-  --m-route: 10 132 255;
+  --m-raise: 240 241 246;
+  --m-line: 15 18 30;
+  --m-route: 79 70 229;
+  --m-violet: 124 58 237;
+  --m-pink: 219 39 119;
+  --m-cyan: 8 145 178;
   --m-road: 255 255 255;
-  --m-casing: 214 208 196;
-  --m-block: 232 228 218;
-  --m-water: 184 214 236;
-  --m-park: 203 228 199;
-  --m-sign: 0 110 56;
+  --m-casing: 220 221 230;
+  --m-block: 236 237 243;
+  --m-water: 199 210 254;
+  --m-park: 209 236 220;
+  --m-sign: 4 120 87;
   --m-amber: 217 119 6;
 }
 .dark {
-  --m-bg: 8 10 14;
-  --m-fg: 236 240 245;
-  --m-mute: 138 148 164;
-  --m-panel: 14 18 25;
-  --m-raise: 20 25 34;
+  --m-bg: 6 7 11;
+  --m-fg: 238 240 247;
+  --m-mute: 137 142 160;
+  --m-panel: 12 14 20;
+  --m-raise: 18 21 29;
   --m-line: 255 255 255;
-  --m-route: 56 189 248;
-  --m-road: 34 41 54;
-  --m-casing: 22 27 37;
-  --m-block: 15 19 27;
-  --m-water: 10 26 43;
-  --m-park: 13 30 25;
-  --m-sign: 0 122 61;
-  --m-amber: 251 191 36;
+  --m-route: 34 211 238;
+  --m-violet: 167 139 250;
+  --m-pink: 244 114 182;
+  --m-cyan: 34 211 238;
+  --m-road: 30 34 46;
+  --m-casing: 18 21 30;
+  --m-block: 11 13 19;
+  --m-water: 17 24 52;
+  --m-park: 13 28 30;
+  --m-sign: 16 185 129;
+  --m-amber: 167 139 250;
 }
 
 @theme inline {
@@ -811,6 +818,9 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
   --color-m-raise: rgb(var(--m-raise));
   --color-m-line: rgb(var(--m-line));
   --color-m-route: rgb(var(--m-route));
+  --color-m-violet: rgb(var(--m-violet));
+  --color-m-pink: rgb(var(--m-pink));
+  --color-m-cyan: rgb(var(--m-cyan));
   --color-m-road: rgb(var(--m-road));
   --color-m-casing: rgb(var(--m-casing));
   --color-m-block: rgb(var(--m-block));
@@ -818,9 +828,9 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
   --color-m-park: rgb(var(--m-park));
   --color-m-sign: rgb(var(--m-sign));
   --color-m-amber: rgb(var(--m-amber));
-  --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-overpass-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @layer base {
@@ -831,92 +841,98 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
   body {
     background: rgb(var(--m-bg));
     color: rgb(var(--m-fg));
-    font-family: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
     overflow-x: hidden;
   }
   ::selection {
-    background: rgb(var(--m-route) / 0.3);
+    background: rgb(var(--m-violet) / 0.35);
   }
   :focus-visible {
-    outline: 2px solid rgb(var(--m-route));
+    outline: 2px solid rgb(var(--m-violet));
     outline-offset: 2px;
   }
 }
 
-/* Hairlines */
-.m-hair { border-color: rgb(var(--m-line) / 0.09); }
-.m-hair-strong { border-color: rgb(var(--m-line) / 0.16); }
+.m-hair { border-color: rgb(var(--m-line) / 0.08); }
 
-/* Raised map panel */
-.m-panel {
-  background: rgb(var(--m-panel));
+/* Premium card: hairline, top light, deep shadow, spectrum edge on hover */
+.sg-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgb(var(--m-panel)) 0%, rgb(var(--m-panel) / 0.94) 100%);
+  border: 1px solid rgb(var(--m-line) / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 30px 60px -36px rgb(0 0 0 / 0.45);
+}
+.dark .sg-card {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 80px -40px rgb(0 0 0 / 0.9);
+}
+.sg-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgb(var(--m-cyan) / 0.9), rgb(var(--m-violet) / 0.9) 50%, rgb(var(--m-pink) / 0.9));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.sg-card.sg-lit::before,
+.sg-glow:hover::before { opacity: 1; }
+
+/* Glass bar */
+.sg-glass {
+  background: rgb(var(--m-panel) / 0.7);
   border: 1px solid rgb(var(--m-line) / 0.09);
-  border-radius: 22px;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 16px 40px -20px rgb(0 0 0 / 0.5);
 }
-.dark .m-panel {
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -30px rgb(0 0 0 / 0.8);
-}
-
-/* Floating glass, like map overlays */
 .m-glass {
-  background: rgb(var(--m-panel) / 0.78);
+  background: rgb(var(--m-panel) / 0.72);
   border: 1px solid rgb(var(--m-line) / 0.1);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
-/* Primary: the route colour, like a "Go" button */
-.m-go {
-  background: rgb(var(--m-route));
-  color: #fff;
-  box-shadow: 0 0 0 1px rgb(var(--m-route) / 0.4), 0 8px 24px -8px rgb(var(--m-route) / 0.7),
-    inset 0 1px 0 rgb(255 255 255 / 0.25);
-  transition: transform 0.2s ease, filter 0.2s ease;
+/* Spectrum ink */
+.sg-ink {
+  background: linear-gradient(100deg, rgb(var(--m-cyan)), rgb(var(--m-violet)) 50%, rgb(var(--m-pink)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.dark .m-go { color: #04121c; }
-.m-go:hover { filter: brightness(1.08); transform: translateY(-1px); }
-.m-go:active { transform: translateY(0) scale(0.98); }
-.m-go:disabled { filter: saturate(0.5); transform: none; }
+.sg-fill {
+  background: linear-gradient(100deg, rgb(var(--m-cyan)), rgb(var(--m-violet)) 55%, rgb(var(--m-pink)));
+}
 
-.m-ghost {
+.sg-ghost {
   background: rgb(var(--m-line) / 0.04);
   box-shadow: inset 0 0 0 1px rgb(var(--m-line) / 0.12);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
-.m-ghost:hover { background: rgb(var(--m-line) / 0.08); box-shadow: inset 0 0 0 1px rgb(var(--m-line) / 0.2); }
+.sg-ghost:hover { background: rgb(var(--m-line) / 0.08); box-shadow: inset 0 0 0 1px rgb(var(--m-line) / 0.2); }
 
-/* Small uppercase map labels */
-.m-label {
-  font-family: var(--font-overpass-mono), ui-monospace, monospace;
+.sg-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-/* Green highway sign */
-.m-sign {
-  background: linear-gradient(180deg, rgb(var(--m-sign)) 0%, rgb(var(--m-sign) / 0.92) 100%);
-  color: #fff;
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 3px rgb(var(--m-sign)), inset 0 0 0 5px rgb(255 255 255 / 0.92),
-    0 18px 30px -18px rgb(0 0 0 / 0.6);
+.sg-dots {
+  background-image: radial-gradient(rgb(var(--m-line) / 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
-
-/* Lane markings */
-.m-lane {
-  background-image: repeating-linear-gradient(180deg, rgb(var(--m-amber)) 0 22px, transparent 22px 44px);
-}
-.m-lane-x {
-  background-image: repeating-linear-gradient(90deg, rgb(var(--m-line) / 0.5) 0 14px, transparent 14px 28px);
-}
-
-/* Faint map grid for section backgrounds */
-.m-grid {
-  background-image: linear-gradient(rgb(var(--m-line) / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--m-line) / 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+.sg-grid {
+  background-image: linear-gradient(rgb(var(--m-line) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--m-line) / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 .no-scrollbar { scrollbar-width: none; }
@@ -927,14 +943,12 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
   100% { transform: scale(2.6); opacity: 0; }
 }
 .m-ping { animation: m-ping 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-
 @keyframes m-dash { to { stroke-dashoffset: -40; } }
 .m-dash { animation: m-dash 1.6s linear infinite; }
-
-@keyframes m-caret { 50% { opacity: 0; } }
-.m-caret { animation: m-caret 1s steps(1) infinite; }
+@keyframes sg-caret { 50% { opacity: 0; } }
+.sg-caret { animation: sg-caret 1s steps(1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .m-ping, .m-dash, .m-caret { animation: none; }
+  .m-ping, .m-dash, .sg-caret { animation: none; }
 }
