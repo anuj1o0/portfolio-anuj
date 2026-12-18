@@ -4,7 +4,7 @@ import { TextGlitch } from "@/components/wensity/text-glitch";
 import type { Achievement } from "@/data/resume";
 import { Card, Reveal } from "./ui";
 
-const TINT = ["#22d3ee", "#818cf8", "#a78bfa", "#f472b6"];
+const TINT = ["rgb(var(--m-cyan))", "rgb(var(--m-violet))", "rgb(var(--m-violet))", "rgb(var(--m-pink))"];
 
 /** Achievements: the number glitches when you hover the card. */
 export function Wins({ items }: { items: Achievement[] }) {

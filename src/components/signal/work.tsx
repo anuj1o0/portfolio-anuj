@@ -3,16 +3,13 @@
 import { ProjectScreen } from "@/components/map/visuals";
 import { Badge } from "@/components/wensity/badge";
 import { BeforeAfterCard } from "@/components/wensity/before-after-card";
-import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/wensity/carousel";
-import { NumberTicker } from "@/components/wensity/count-up-animation";
 import { FileUploader, type UploadFile } from "@/components/wensity/file-uploader";
-import { TextSpectrum } from "@/components/wensity/text-spectrum";
 import type { Project } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Braces, FileSpreadsheet, RotateCcw, Sheet, ShieldCheck, Sparkles } from "lucide-react";
 import { useCallback, useState } from "react";
-import { Card, EASE, Reveal, SPECTRUM } from "./ui";
+import { Card, EASE, Reveal } from "./ui";
 
 // Fictional sample rows for the CSV and JSON views; they match the images.
 const ROWS = [
@@ -93,7 +90,7 @@ function ConverterDemo() {
               multiple={false}
               maxFiles={1}
               maxSize={25 * 1024 * 1024}
-              color="#8b5cf6"
+              color="rgb(var(--m-violet))"
               buttonLabel="Choose a statement PDF"
               description="or drop it here. This demo runs in your browser; nothing is uploaded."
               onUpload={simulate}
@@ -164,81 +161,23 @@ function ConverterDemo() {
   );
 }
 
-function BankXL({ p }: { p: Project }) {
+function Panel({ p }: { p: Project }) {
   return (
-    <Reveal>
-      <Card lit className="overflow-hidden">
-        <div className="sg-dots pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(60%_60%_at_80%_30%,black,transparent)]" />
-        <div className="grid gap-10 p-5 sm:p-8 lg:grid-cols-[0.95fr_1.2fr] lg:p-10">
-          <div className="flex min-w-0 flex-col">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="success" radius="pill" pulseDot>
-                Live · paying users
-              </Badge>
-              <Badge variant="outline" radius="pill">
-                {p.category}
-              </Badge>
-            </div>
-            <TextSpectrum as="h3" text={p.title} colors={SPECTRUM} duration={6} className="mt-5 font-display text-6xl font-bold tracking-[-0.045em] md:text-7xl" />
-            <p className="mt-4 text-[17px] leading-relaxed text-m-fg/85">{p.summary}</p>
-            <ul className="mt-6 space-y-3">
-              {p.points.map((pt) => (
-                <li key={pt} className="flex gap-3 text-[15px] leading-relaxed text-m-mute">
-                  <span className="sg-fill mt-[9px] size-1.5 shrink-0 rounded-full" />
-                  {pt}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border m-hair bg-m-raise p-4">
-                <p className="font-display text-4xl font-bold tracking-tight text-m-fg">
-                  <NumberTicker value={20} suffix="+" />
-                </p>
-                <p className="mt-1 text-[13px] text-m-mute">Indian bank formats</p>
-              </div>
-              <div className="rounded-2xl border m-hair bg-m-raise p-4">
-                <p className="font-display text-4xl font-bold tracking-tight text-m-fg">
-                  <NumberTicker value={3} />
-                </p>
-                <p className="mt-1 text-[13px] text-m-mute">Output formats</p>
-              </div>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-1.5">
-              {p.stack.map((s) => (
-                <Badge key={s} variant="neutral" size="sm">
-                  {s}
-                </Badge>
-              ))}
-            </div>
-            {p.link && (
-              <a href={p.link.href} target="_blank" rel="noreferrer" className="sg-fill mt-8 inline-flex h-11 w-fit items-center gap-2 rounded-[14px] px-5 text-[15px] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(139,92,246,0.8)] transition-transform hover:-translate-y-0.5">
-                {p.link.label} <ArrowUpRight className="size-4" />
-              </a>
-            )}
-          </div>
-          <div className="min-w-0">
-            <p className="sg-label mb-4 text-m-mute">Try it · convert a statement</p>
-            <ConverterDemo />
-          </div>
+    <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_1.12fr] lg:gap-10">
+      <div className="flex min-w-0 flex-col">
+        <div className="flex flex-wrap items-center gap-2">
+          {p.live && (
+            <Badge variant="success" radius="pill" pulseDot>
+              Live · paying users
+            </Badge>
+          )}
+          <Badge variant="outline" radius="pill">
+            {p.category}
+          </Badge>
         </div>
-      </Card>
-    </Reveal>
-  );
-}
-
-function ProjectSlide({ p, i, total }: { p: Project; i: number; total: number }) {
-  return (
-    <div className="grid gap-6 p-5 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border m-hair bg-[#0a0c12] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
-        <ProjectScreen visual={p.visual} />
-      </div>
-      <div className="min-w-0">
-        <p className="sg-label text-m-mute">
-          {String(i + 2).padStart(2, "0")} / {String(total + 1).padStart(2, "0")} · {p.category}
-        </p>
-        <h3 className="mt-3 font-display text-4xl font-bold tracking-[-0.035em] text-m-fg">{p.title}</h3>
+        <h3 className="mt-4 font-display text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-m-fg sm:text-5xl">{p.title}</h3>
         <p className="mt-3 text-[16px] leading-relaxed text-m-fg/85">{p.summary}</p>
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-5 space-y-2.5">
           {p.points.map((pt) => (
             <li key={pt} className="flex gap-2.5 text-[14px] leading-relaxed text-m-mute">
               <span className="sg-fill mt-2 size-1.5 shrink-0 rounded-full" />
@@ -248,12 +187,12 @@ function ProjectSlide({ p, i, total }: { p: Project; i: number; total: number })
         </ul>
         <div className="mt-5 flex flex-wrap gap-2">
           {p.facts.map((f) => (
-            <span key={f.label} className="rounded-xl bg-m-violet/10 px-3 py-1.5 text-[13px] font-semibold text-m-fg">
+            <span key={f.label} className="rounded-xl border m-hair bg-m-raise/70 px-3 py-1.5 text-[13px] font-semibold text-m-fg">
               {f.value} <span className="font-normal text-m-mute">· {f.label}</span>
             </span>
           ))}
         </div>
-        <div className="mt-5 flex flex-wrap items-center gap-1.5">
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {p.stack.map((s) => (
             <Badge key={s} variant="neutral" size="sm">
               {s}
@@ -261,41 +200,83 @@ function ProjectSlide({ p, i, total }: { p: Project; i: number; total: number })
           ))}
         </div>
         {p.link && (
-          <a href={p.link.href} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-m-fg hover:text-m-violet">
+          <a
+            href={p.link.href}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(
+              "mt-6 inline-flex h-11 w-fit items-center gap-2 rounded-[14px] px-5 text-[14.5px] font-semibold transition-transform hover:-translate-y-0.5",
+              p.live ? "sg-fill text-white shadow-[0_10px_30px_-12px_rgb(var(--m-violet)/0.8)]" : "sg-ghost text-m-fg"
+            )}
+          >
             {p.link.label} <ArrowUpRight className="size-4" />
           </a>
+        )}
+      </div>
+
+      <div className="min-w-0">
+        {p.visual === "bankxl" ? (
+          <>
+            <p className="sg-label mb-3 text-m-mute">Try it · convert a statement</p>
+            <ConverterDemo />
+          </>
+        ) : (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border m-hair bg-[#0a0c12] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] lg:mt-7">
+            <ProjectScreen visual={p.visual} />
+          </div>
         )}
       </div>
     </div>
   );
 }
 
+/** Every project in one card: pick one from the tabs, the panel swaps in place. */
 export function Work({ projects }: { projects: Project[] }) {
-  const [featured, ...rest] = projects;
+  const [current, setCurrent] = useState(0);
+  const p = projects[current];
+
   return (
-    <>
-      <BankXL p={featured} />
-      <Reveal className="mt-5">
-        <Card className="overflow-hidden">
-          <Carousel loop aria-label="More projects">
-            <div className="flex items-center justify-between border-b m-hair px-5 py-3 sm:px-8">
-              <p className="sg-label text-m-mute">More projects</p>
-              <div className="flex items-center gap-2">
-                <CarouselDots />
-                <CarouselPrevious />
-                <CarouselNext />
-              </div>
-            </div>
-            <CarouselContent>
-              {rest.map((p, i) => (
-                <CarouselItem key={p.title}>
-                  <ProjectSlide p={p} i={i} total={rest.length} />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
-        </Card>
-      </Reveal>
-    </>
+    <Reveal>
+      <Card lit className="overflow-hidden">
+        <div role="tablist" aria-label="Projects" className="no-scrollbar flex overflow-x-auto border-b m-hair">
+          {projects.map((proj, i) => {
+            const on = i === current;
+            return (
+              <button
+                key={proj.title}
+                type="button"
+                role="tab"
+                id={`project-tab-${i}`}
+                aria-selected={on}
+                aria-controls="project-panel"
+                onClick={() => setCurrent(i)}
+                className={cn("group relative min-w-[11rem] flex-1 px-5 py-4 text-left transition-colors sm:px-6", on ? "bg-m-line/[0.03]" : "hover:bg-m-line/[0.02]")}
+              >
+                <span className="flex items-center gap-2 font-mono text-[11px] text-m-mute">
+                  {String(i + 1).padStart(2, "0")}
+                  {proj.live && <span className="size-1.5 rounded-full bg-emerald-500" />}
+                </span>
+                <span className={cn("mt-1 block font-display text-[1.15rem] font-bold tracking-tight transition-colors", on ? "text-m-fg" : "text-m-mute group-hover:text-m-fg")}>{proj.title}</span>
+                <span className="block truncate text-[12.5px] text-m-mute">{proj.category}</span>
+                {on && <motion.span layoutId="project-bar" className="sg-fill absolute inset-x-0 bottom-0 h-0.5" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+              </button>
+            );
+          })}
+        </div>
+        <div id="project-panel" role="tabpanel" aria-labelledby={`project-tab-${current}`}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={p.title}
+              initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
+              transition={{ duration: 0.35, ease: EASE }}
+            >
+              <Panel p={p} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </Card>
+    </Reveal>
   );
 }

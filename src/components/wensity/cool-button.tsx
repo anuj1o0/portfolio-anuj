@@ -84,7 +84,7 @@ export function CoolButton<E extends "a" | "button" = "a">({
 
   const baseClassName = cn(
     "group/cool relative inline-flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-[15px] p-[3px] transition-transform  ",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0c0912]",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--m-violet))] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0c0912]",
     className,
   );
 
@@ -92,12 +92,12 @@ export function CoolButton<E extends "a" | "button" = "a">({
     <>
       {/* Animated orbit border - enlarges on hover */}
       <span className="absolute inset-0 overflow-hidden rounded-[15px] transition-all duration-300 ease-out group-hover/cool:inset-[-3px] group-hover/cool:rounded-[15px]">
-        <span className="absolute inset-[-200%] animate-cool-spin bg-[conic-gradient(from_0deg,#22d3ee,#818cf8,#a78bfa,#f472b6,#a78bfa,#22d3ee)] opacity-95 blur-[2px]" />
+        <span className="absolute inset-[-200%] animate-cool-spin bg-[conic-gradient(from_0deg,rgb(var(--m-cyan)),rgb(var(--m-violet)),rgb(var(--m-pink)),rgb(var(--m-violet)),rgb(var(--m-cyan)))] opacity-95 blur-[2px]" />
       </span>
 
       {/* Noise/texture overlay on the border - enlarges on hover */}
       <span className="absolute inset-0 overflow-hidden rounded-[15px] opacity-45 mix-blend-soft-light transition-all duration-300 ease-out group-hover/cool:inset-[-3px] group-hover/cool:rounded-[15px] dark:opacity-60 dark:mix-blend-overlay">
-        <span className="absolute inset-[-200%] animate-cool-spin-slow bg-[conic-gradient(from_180deg,#f472b6_0%,transparent_30%,#22d3ee_50%,transparent_70%,#8b5cf6_100%)] blur-[2px]" />
+        <span className="absolute inset-[-200%] animate-cool-spin-slow bg-[conic-gradient(from_180deg,rgb(var(--m-pink))_0%,transparent_30%,rgb(var(--m-cyan))_50%,transparent_70%,rgb(var(--m-violet))_100%)] blur-[2px]" />
       </span>
 
       {/* Theme-aware inner background — off-white light / black dark */}

@@ -18,7 +18,7 @@ const SPAN: Record<string, string> = {
 /** Skills grouped by area. Hover a skill to see where I've used it. */
 export function Skills({ layers }: { layers: SkillLayer[] }) {
   const [focus, setFocus] = useState<string>("all");
-  const tabs = [{ id: "all", label: "All", color: "#a78bfa" }, ...layers.map((l) => ({ id: l.id, label: l.label, color: l.color }))];
+  const tabs = [{ id: "all", label: "All", color: "rgb(var(--m-violet))" }, ...layers.map((l) => ({ id: l.id, label: l.label, color: l.color }))];
 
   return (
     <Reveal>

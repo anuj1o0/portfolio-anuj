@@ -1,8 +1,14 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { Minus, Navigation2, Plus } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Hand, Minus, Navigation2, Plus } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react";
+
+type View = { x: number; y: number; k: number };
+const HOME: View = { x: 0, y: 0, k: 1 };
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+/** Keeps the city in frame: you can pan further the more you zoom in. */
+const fit = (v: View): View => ({ k: v.k, x: clamp(v.x, -520 * v.k, 520 * v.k), y: clamp(v.y, -360 * v.k, 360 * v.k) });
 
 export type Waypoint = { x: number; y: number; year: string; label: string; side?: "up" | "down" };
 
@@ -78,7 +84,18 @@ export function CityMap({
   const svgRef = useRef<SVGSVGElement>(null);
   const inView = useInView(svgRef, { margin: "0px" });
   const narrow = useIsNarrow();
-  const [zoom, setZoom] = useState(1);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  // Pan and zoom. Mouse drag always pans; the wheel and touch drag only work
+  // once the map is clicked or tapped, so the page still scrolls past it.
+  const [view, setView] = useState<View>(HOME);
+  const [eased, setEased] = useState(true);
+  const [active, setActive] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef<{ id: number; from: DOMPoint; start: View } | null>(null);
+  const live = useRef({ view, active });
+  useEffect(() => {
+    live.current = { view, active };
+  }, [view, active]);
 
   const grid = useMemo(() => {
     const r = rng(7);
@@ -103,13 +120,92 @@ export function CityMap({
 
   const viewBox = fixedViewBox ?? (narrow ? "660 215 920 690" : "0 0 1600 1000");
 
+  /** Screen pixels to map units (outside the pan and zoom group). */
+  const toMap = useCallback((clientX: number, clientY: number) => {
+    const svg = svgRef.current;
+    const m = svg?.getScreenCTM();
+    if (!svg || !m) return null;
+    return new DOMPoint(clientX, clientY).matrixTransform(m.inverse());
+  }, []);
+
+  const zoomBy = useCallback(
+    (factor: number, at?: DOMPoint | null) => {
+      const { view: v } = live.current;
+      const k = clamp(v.k * factor, 0.8, 3);
+      if (k === v.k) return;
+      // Keep the point under the cursor (or the pin) still while zooming.
+      const cx = at ? at.x - end.x : 0;
+      const cy = at ? at.y - end.y : 0;
+      setView(fit({ k, x: cx - ((cx - v.x) * k) / v.k, y: cy - ((cy - v.y) * k) / v.k }));
+    },
+    [end.x, end.y]
+  );
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!live.current.active && !e.ctrlKey) return;
+      e.preventDefault();
+      setEased(false);
+      zoomBy(Math.exp(-e.deltaY * 0.0015), toMap(e.clientX, e.clientY));
+    };
+    const onOutside = (e: PointerEvent) => {
+      if (!el.contains(e.target as Node)) setActive(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActive(false);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [toMap, zoomBy]);
+
+  const onPointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (e.button !== 0) return;
+    const wasActive = active;
+    setActive(true);
+    if (e.pointerType !== "mouse" && !wasActive) return;
+    const from = toMap(e.clientX, e.clientY);
+    if (!from) return;
+    drag.current = { id: e.pointerId, from, start: view };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setEased(false);
+    setDragging(true);
+  };
+  const onPointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const p = toMap(e.clientX, e.clientY);
+    if (!p) return;
+    setView(fit({ k: d.start.k, x: d.start.x + p.x - d.from.x, y: d.start.y + p.y - d.from.y }));
+  };
+  const endDrag = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (drag.current?.id !== e.pointerId) return;
+    drag.current = null;
+    setDragging(false);
+  };
+  const step = (factor: number) => {
+    setEased(true);
+    zoomBy(factor);
+  };
+
   return (
-    <div className={className}>
+    <div ref={wrapRef} className={className}>
       <svg
         ref={svgRef}
         viewBox={viewBox}
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 size-full"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className={`absolute inset-0 size-full select-none ${dragging ? "cursor-grabbing" : "cursor-grab"} ${active ? "touch-none" : ""}`}
         role="img"
         aria-label="A city map with my route from university in 2022 to HERE Technologies in Mumbai today"
       >
@@ -122,10 +218,13 @@ export function CityMap({
           </filter>
         </defs>
 
-        <motion.g
-          animate={{ scale: zoom }}
-          transition={{ type: "spring", stiffness: 120, damping: 20 }}
-          style={{ transformOrigin: `${end.x}px ${end.y}px`, transformBox: "view-box" }}
+        <g
+          style={{
+            transform: `translate(${view.x + end.x * (1 - view.k)}px, ${view.y + end.y * (1 - view.k)}px) scale(${view.k})`,
+            transformOrigin: "0 0",
+            transformBox: "view-box",
+            transition: eased && !reduce ? "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)" : "none",
+          }}
         >
           <rect x="-400" y="-400" width="2400" height="1800" className="fill-m-block" />
 
@@ -181,7 +280,7 @@ export function CityMap({
 
           {/* The route */}
           <path d={route} fill="none" className="stroke-m-route" strokeWidth="18" strokeLinecap="round" opacity="0.35" filter="url(#route-glow)" />
-          <path d={route} fill="none" stroke="white" strokeWidth="16" strokeLinecap="round" className="dark:stroke-[#0b1220]" />
+          <path d={route} fill="none" stroke="white" strokeWidth="16" strokeLinecap="round" className="dark:stroke-[#100e0c]" />
           <motion.path
             d={route}
             fill="none"
@@ -214,7 +313,7 @@ export function CityMap({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 + (i / (points.length - 1)) * 2.4, duration: 0.5 }}
               >
-                <circle cx={p.x} cy={p.y} r="11" fill="white" className="dark:fill-[#0b1220]" />
+                <circle cx={p.x} cy={p.y} r="11" fill="white" className="dark:fill-[#100e0c]" />
                 <circle cx={p.x} cy={p.y} r="6.5" className="fill-m-route" />
                 <rect x={p.x - w / 2} y={ly} width={w} height="27" rx="13.5" className="fill-m-panel stroke-m-line" strokeOpacity="0.12" />
                 <text x={p.x} y={ly + 18} textAnchor="middle" fontSize="13" fontWeight="700" className="fill-m-fg">
@@ -240,20 +339,32 @@ export function CityMap({
               {end.year} · {end.label}
             </text>
           </g>
-        </motion.g>
+        </g>
       </svg>
+
+      {/* How to explore */}
+      <div
+        className={`pointer-events-none absolute z-10 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold text-m-fg m-glass transition-opacity duration-300 ${compact ? "bottom-3 left-3 sm:bottom-auto sm:left-auto sm:right-3 sm:top-3" : "left-1/2 top-4 -translate-x-1/2"} ${dragging ? "opacity-0" : "opacity-100"}`}
+        aria-hidden
+      >
+        <Hand className="size-3.5" />
+        {active ? "Drag to pan · scroll to zoom" : "Click or tap to explore"}
+      </div>
 
       {/* Map controls */}
       <div className={compact ? "absolute bottom-3 right-3 z-10 flex flex-col overflow-hidden rounded-xl m-glass" : "absolute bottom-4 right-4 z-10 flex flex-col overflow-hidden rounded-2xl m-glass md:bottom-auto md:right-6 md:top-1/2 md:-translate-y-1/2"}>
-        <button type="button" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2.2, z + 0.3))} className="grid size-9 place-items-center text-m-fg transition-colors hover:bg-m-line/5">
+        <button type="button" aria-label="Zoom in" onClick={() => step(1.35)} className="grid size-9 place-items-center text-m-fg transition-colors hover:bg-m-line/5">
           <Plus className="size-4" />
         </button>
         <span className="mx-2 h-px bg-m-line/10" />
-        <button type="button" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.7, z - 0.3))} className="grid size-9 place-items-center text-m-fg transition-colors hover:bg-m-line/5">
+        <button type="button" aria-label="Zoom out" onClick={() => step(1 / 1.35)} className="grid size-9 place-items-center text-m-fg transition-colors hover:bg-m-line/5">
           <Minus className="size-4" />
         </button>
         <span className="mx-2 h-px bg-m-line/10" />
-        <button type="button" aria-label="Recenter map" onClick={() => setZoom(1)} className="grid size-9 place-items-center text-m-route transition-colors hover:bg-m-line/5">
+        <button type="button" aria-label="Recenter map" onClick={() => {
+            setEased(true);
+            setView(HOME);
+          }} className="grid size-9 place-items-center text-m-route transition-colors hover:bg-m-line/5">
           <Navigation2 className="size-4 fill-current" />
         </button>
       </div>

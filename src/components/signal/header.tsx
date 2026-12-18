@@ -60,7 +60,7 @@ function useActive() {
 
 export function Mark({ className }: { className?: string }) {
   return (
-    <span className={cn("sg-fill relative grid size-9 place-items-center rounded-[11px] text-[15px] font-black text-white shadow-[0_8px_24px_-8px_rgba(139,92,246,0.8)]", className)}>
+    <span className={cn("sg-fill relative grid size-9 place-items-center rounded-[11px] text-[15px] font-black text-white shadow-[0_8px_24px_-8px_rgb(var(--m-violet)/0.7)]", className)}>
       <span className="font-display">A</span>
       <span className="absolute inset-0 rounded-[11px] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]" />
     </span>

@@ -1,17 +1,15 @@
 "use client";
 
 import { CityMap, type Waypoint } from "@/components/map/city";
-import { BlobAnimation } from "@/components/wensity/blob-animation";
 import { NumberTicker } from "@/components/wensity/count-up-animation";
 import { GitHubActivityGrid, type ActivityDay } from "@/components/wensity/github-activity-grid";
 import { CircularProgress } from "@/components/wensity/progress";
 import { TextGlitch } from "@/components/wensity/text-glitch";
-import type { Answer } from "@/data/resume";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight, Clock, GraduationCap, Moon, Sun, Zap } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Camera, Clock, GraduationCap, MapPin, Moon, Sun, Zap } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AskCard } from "./ask";
-import { Card, Reveal } from "./ui";
+import { Card, Reveal, useLocalTime } from "./ui";
 
 function Tile({ className, children, delay = 0 }: { className?: string; children: ReactNode; delay?: number }) {
   return (
@@ -30,24 +28,8 @@ function TileLabel({ icon, children }: { icon?: ReactNode; children: ReactNode }
   );
 }
 
-function useTime(timeZone: string) {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    const tick = () => setNow(new Date());
-    tick();
-    const t = setInterval(tick, 1000);
-    return () => clearInterval(t);
-  }, []);
-  if (!now) return null;
-  const time = new Intl.DateTimeFormat("en-IN", { timeZone, hour: "2-digit", minute: "2-digit", hour12: false }).format(now);
-  const secs = new Intl.DateTimeFormat("en-IN", { timeZone, second: "2-digit" }).format(now).padStart(2, "0");
-  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", hour12: false }).format(now));
-  const day = new Intl.DateTimeFormat("en-IN", { timeZone, weekday: "long" }).format(now);
-  return { time, secs, day, awake: hour >= 8 && hour < 23 };
-}
-
 function ClockTile({ timeZone, city, offset }: { timeZone: string; city: string; offset: string }) {
-  const t = useTime(timeZone);
+  const t = useLocalTime(timeZone);
   return (
     <div className="flex h-full flex-col justify-between p-5">
       <TileLabel icon={<Clock className="size-3.5" />}>Local time</TileLabel>
@@ -67,10 +49,10 @@ function ClockTile({ timeZone, city, offset }: { timeZone: string; city: string;
 
 function MapTile({ points, avatar, company, title, team, programs }: { points: Waypoint[]; avatar: string; company: string; title: string; team: string; programs: string[] }) {
   return (
-    <div className="relative h-full min-h-[340px] lg:aspect-[10/7] lg:min-h-0">
-      <CityMap points={points} avatar={avatar} viewBox="600 200 1000 700" compact className="absolute inset-0" />
+    <div className="relative h-full min-h-[380px] lg:min-h-[500px]">
+      <CityMap points={points} avatar={avatar} viewBox="590 130 1040 760" compact className="absolute inset-0" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-m-panel/90 to-transparent" />
-      <div className="absolute left-4 top-4 max-w-[75%]">
+      <div className="pointer-events-none absolute left-5 top-5 max-w-[60%] sm:max-w-[62%]">
         <TileLabel>
           <span className="relative mr-1 flex size-2">
             <span className="m-ping absolute inset-0 rounded-full bg-emerald-500" />
@@ -78,12 +60,12 @@ function MapTile({ points, avatar, company, title, team, programs }: { points: W
           </span>
           Now
         </TileLabel>
-        <p className="mt-2 font-display text-[1.35rem] font-bold leading-tight tracking-tight text-m-fg">
+        <p className="mt-2 font-display text-[1.1rem] font-bold leading-tight tracking-tight text-m-fg sm:text-[1.35rem]">
           {title}, {company}
         </p>
         <p className="mt-0.5 text-[13.5px] text-m-mute">{team}</p>
       </div>
-      <div className="pointer-events-none absolute bottom-3 left-3 right-16 flex flex-wrap gap-1.5">
+      <div className="pointer-events-none absolute bottom-4 left-4 right-16 hidden flex-wrap gap-1.5 sm:flex">
         {programs.map((p) => (
           <span key={p} className="m-glass rounded-full px-2.5 py-1 text-[11.5px] font-semibold text-m-fg">
             {p}
@@ -91,6 +73,42 @@ function MapTile({ points, avatar, company, title, team, programs }: { points: W
         ))}
       </div>
     </div>
+  );
+}
+
+/** A full-bleed photo. Swap it in resume.ts (PHOTO). */
+function PhotoTile({ photo }: { photo: { src: string; alt: string; caption?: string; place?: string } }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <figure className="group relative h-full min-h-[420px] overflow-hidden lg:min-h-[500px]">
+      <motion.img
+        src={photo.src}
+        alt={photo.alt}
+        loading="lazy"
+        onLoad={() => setLoaded(true)}
+        ref={(el) => {
+          if (el?.complete && !loaded) setLoaded(true);
+        }}
+        initial={false}
+        animate={{ opacity: loaded ? 1 : 0, scale: loaded ? 1 : 1.08, filter: loaded ? "blur(0px)" : "blur(16px)" }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 size-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+        <Camera className="size-3.5" /> Best shot
+      </span>
+      {(photo.caption || photo.place) && (
+        <figcaption className="absolute inset-x-5 bottom-5 text-white">
+          {photo.caption && <p className="font-display text-xl font-bold leading-snug tracking-tight">{photo.caption}</p>}
+          {photo.place && (
+            <p className="mt-1 flex items-center gap-1.5 text-[13px] text-white/75">
+              <MapPin className="size-3.5" /> {photo.place}
+            </p>
+          )}
+        </figcaption>
+      )}
+    </figure>
   );
 }
 
@@ -112,15 +130,15 @@ function GitHubTile({ days, total, user }: { days: ActivityDay[]; total: number;
         <NumberTicker value={total} /> <span className="text-[15px] font-medium text-m-mute">contributions</span>
       </p>
       <div ref={scroller} className="no-scrollbar mt-auto overflow-x-auto pt-4">
-        <GitHubActivityGrid days={days} cellSize={10} cellGap={3} className="min-w-max" />
+        <GitHubActivityGrid days={days} cellSize={11} cellGap={3} />
       </div>
     </div>
   );
 }
 
 export function Bento({
-  ask,
   profile,
+  photo,
   route,
   current,
   education,
@@ -128,8 +146,8 @@ export function Bento({
   activity,
   githubUser,
 }: {
-  ask: Answer[];
-  profile: { name: string; avatar: string; email: string; location: string; timeZone: string; tzOffset: string };
+  profile: { avatar: string; location: string; timeZone: string; tzOffset: string };
+  photo: { src: string; alt: string; caption?: string; place?: string };
   route: Waypoint[];
   current: { company: string; title: string; team: string; programs: string[] };
   education: { school: string; degree: string; start: string; end: string; cgpa: number };
@@ -138,39 +156,26 @@ export function Bento({
   githubUser: string;
 }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-12">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
       <svg width="0" height="0" className="absolute" aria-hidden>
         <defs>
           <linearGradient id="cgpa-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#22d3ee" />
-            <stop offset="55%" stopColor="#8b5cf6" />
-            <stop offset="100%" stopColor="#f472b6" />
+            <stop offset="0%" stopColor="rgb(var(--m-cyan))" />
+            <stop offset="55%" stopColor="rgb(var(--m-violet))" />
+            <stop offset="100%" stopColor="rgb(var(--m-pink))" />
           </linearGradient>
         </defs>
       </svg>
-      <Reveal className="min-w-0 lg:col-span-5 lg:row-span-2">
-        <AskCard answers={ask} email={profile.email} avatar={profile.avatar} />
-      </Reveal>
 
-      <Tile className="lg:col-span-7" delay={0.05}>
+      <Tile className="sm:col-span-2 lg:col-span-8">
         <MapTile points={route} avatar={profile.avatar} {...current} />
       </Tile>
 
-      <Tile className="sm:col-span-1 lg:col-span-3" delay={0.1}>
-        <div className="flex h-full flex-col items-center justify-center gap-3 p-5 text-center">
-          <BlobAnimation variant="image" src={profile.avatar} alt={profile.name} size={150} colors={["#22d3ee", "#8b5cf6", "#f472b6"]} duration={9} />
-          <div>
-            <p className="font-display text-lg font-bold tracking-tight text-m-fg">{profile.name}</p>
-            <p className="text-[13px] text-m-mute">{profile.location}</p>
-          </div>
-        </div>
+      <Tile className="sm:col-span-2 lg:col-span-4" delay={0.08}>
+        <PhotoTile photo={photo} />
       </Tile>
 
-      <Tile className="lg:col-span-4" delay={0.15}>
-        <ClockTile timeZone={profile.timeZone} city={profile.location.split(",")[0]} offset={profile.tzOffset} />
-      </Tile>
-
-      <Tile className="lg:col-span-4" delay={0.05}>
+      <Tile className="sm:col-span-2 lg:col-span-5" delay={0.05}>
         <div className="flex h-full items-center gap-5 p-5">
           <div className="relative shrink-0">
             <CircularProgress value={education.cgpa} max={10} size={104} strokeWidth={9} tone="brand" label="CGPA out of 10" showValue={false} className="[&_circle:last-of-type]:stroke-[url(#cgpa-grad)]" />
@@ -201,7 +206,11 @@ export function Bento({
         </div>
       </Tile>
 
-      <Tile className="lg:col-span-4" delay={0.15}>
+      <Tile className="lg:col-span-3" delay={0.15}>
+        <ClockTile timeZone={profile.timeZone} city={profile.location.split(",")[0]} offset={profile.tzOffset} />
+      </Tile>
+
+      <Tile className="sm:col-span-2 lg:col-span-4" delay={0.05}>
         <div className="flex h-full flex-col justify-between p-5">
           <TileLabel>LeetCode</TileLabel>
           <div className="mt-5 grid grid-cols-2 gap-3">
@@ -222,7 +231,7 @@ export function Bento({
       </Tile>
 
       {activity && activity.days.length > 0 && (
-        <Tile className="lg:col-span-12" delay={0.05}>
+        <Tile className="sm:col-span-2 lg:col-span-8" delay={0.1}>
           <GitHubTile days={activity.days} total={activity.total} user={githubUser} />
         </Tile>
       )}

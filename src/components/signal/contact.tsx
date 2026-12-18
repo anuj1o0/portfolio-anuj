@@ -103,7 +103,7 @@ export function Contact({ email, phone, resume, note, socials }: { email: string
     <Reveal>
       <Card lit className="grid overflow-hidden lg:grid-cols-[1.25fr_1fr]">
         <div className="relative p-5 sm:p-8 lg:p-10">
-          <div className="pointer-events-none absolute -left-20 -top-24 h-72 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(139,92,246,0.25),transparent)]" />
+          <div className="pointer-events-none absolute -left-20 -top-24 h-72 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(var(--m-violet)/0.18),transparent)]" />
           <p className="relative max-w-md text-[16px] leading-relaxed text-m-mute">{note}</p>
           <div className="relative mt-7">
             <MessageForm email={email} />

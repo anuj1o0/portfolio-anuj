@@ -4,10 +4,11 @@ import { TextBlurReveal } from "@/components/wensity/text-blur-reveal";
 import { TextChromaReveal } from "@/components/wensity/text-chroma-reveal";
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
-export const SPECTRUM = ["#22d3ee", "#818cf8", "#a78bfa", "#f472b6"];
+/** The accent spectrum, read from the theme so it follows light and dark. */
+export const SPECTRUM = ["rgb(var(--m-cyan))", "rgb(var(--m-violet))", "rgb(var(--m-pink))"];
 
 /** Fades and un-blurs its children as they scroll into view. */
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
@@ -63,4 +64,27 @@ export function Section({ id, children, className }: { id: string; children: Rea
 /** A premium card; `glow` lights the spectrum edge on hover. */
 export function Card({ children, className, glow = true, lit = false }: { children: ReactNode; className?: string; glow?: boolean; lit?: boolean }) {
   return <div className={cn("sg-card", glow && "sg-glow", lit && "sg-lit", className)}>{children}</div>;
+}
+
+/** Live local time in a time zone; null until mounted so SSR and the browser agree. */
+export function useLocalTime(timeZone: string) {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    const first = setTimeout(tick, 0);
+    const t = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(t);
+    };
+  }, []);
+  if (!now) return null;
+  const part = (o: Intl.DateTimeFormatOptions, locale = "en-GB") => new Intl.DateTimeFormat(locale, { timeZone, ...o }).format(now);
+  const hour = Number(part({ hour: "2-digit", hour12: false }));
+  return {
+    time: part({ hour: "2-digit", minute: "2-digit", hour12: false }),
+    secs: part({ second: "2-digit" }).padStart(2, "0"),
+    day: part({ weekday: "long" }),
+    awake: hour >= 8 && hour < 23,
+  };
 }

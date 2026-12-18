@@ -388,68 +388,14 @@ export const SKILL_LAYERS: SkillLayer[] = [
   },
 ];
 
-export type Answer = { id: string; prompt: string; keywords: string[]; answer: string; link?: { label: string; href: string } };
-
 /**
- * Canned answers for the "Ask about me" box. Matched by keyword in the browser;
- * there is no live AI, and every answer comes from the resume.
+ * The photo tile in "At a glance". To show your own favourite shot, put the
+ * image in public/images/ and point `src` at it; caption and place are optional.
  */
-export const ASK: Answer[] = [
-  {
-    id: "here",
-    prompt: "What do you do at HERE?",
-    keywords: ["here", "job", "work", "adas", "map", "current", "role", "company", "engineer"],
-    answer:
-      "I'm a Software Engineer II on the ADAS map production team at HERE Technologies in Mumbai, full time since July 2026 after a year as an SDE intern. I built an end-to-end automation framework across 6+ automotive programs (BMW, Continental, Subaru, GM-ISA) that saves 90+ hours a month, an attribute deviation pipeline on AWS S3, led 30+ root cause analyses, and wrote ISA speed limit specs for 4 countries.",
-    link: { label: "See the journey", href: "#experience" },
-  },
-  {
-    id: "bankxl",
-    prompt: "Tell me about BankXL",
-    keywords: ["bankxl", "saas", "product", "startup", "bank", "statement", "pdf", "excel"],
-    answer:
-      "BankXL is my live SaaS that turns bank statement PDFs into Excel, CSV and JSON. A hybrid parsing pipeline handles 20+ Indian bank formats, with Supabase auth and tiered billing. It has paying users. Built with Next.js and TypeScript.",
-    link: { label: "Try the demo", href: "#work" },
-  },
-  {
-    id: "freelance",
-    prompt: "Are you open to freelance work?",
-    keywords: ["freelance", "hire", "website", "client", "available", "build", "project", "contract", "price"],
-    answer:
-      "Yes. I design and build websites and web products for clients: landing pages, product sites and web apps. You can see BankXL's site and the S8UL concept in the Work section. The quickest way to start is an email.",
-    link: { label: "Get in touch", href: "#contact" },
-  },
-  {
-    id: "stack",
-    prompt: "What's your stack?",
-    keywords: ["stack", "skill", "tech", "language", "tools", "framework", "python", "react", "next"],
-    answer:
-      "Python, TypeScript, Java and SQL. Next.js and React on the front end; FastAPI, Node.js, PostgreSQL and Supabase on the back end; AWS S3, GitLab CI/CD and Splunk at HERE; and the Claude, Gemini and OpenAI APIs for AI work.",
-    link: { label: "All skills", href: "#skills" },
-  },
-  {
-    id: "education",
-    prompt: "Where did you study?",
-    keywords: ["study", "education", "college", "university", "degree", "cgpa", "bennett", "school"],
-    answer:
-      "B.Tech in Computer Science (AI & ML) at Bennett University, 2022 to 2026, graduating with a 9.15 CGPA. I was also selected for Amazon ML Summer School 2024, among the top 3,000 students in India.",
-  },
-  {
-    id: "wins",
-    prompt: "Any achievements?",
-    keywords: ["achievement", "award", "hackathon", "leetcode", "competitive", "rank", "win", "google", "amazon"],
-    answer:
-      "Top 3,000 at Amazon ML Summer School 2024, top 10 teams nationally at Google AI Campus Fest with LegalEase, 1st in the university showcase at Smart India Hackathon, top 15 at HackCBS among 10,000+ participants, and 650+ LeetCode problems with a 1700+ contest rating.",
-    link: { label: "See them all", href: "#achievements" },
-  },
-  {
-    id: "contact",
-    prompt: "How do I reach you?",
-    keywords: ["contact", "email", "reach", "phone", "call", "linkedin", "message", "talk"],
-    answer: "Email is quickest: anujsrivastava176@gmail.com. You can also call +91 89486 47937, find me on LinkedIn, or send a message from the form at the bottom of this page.",
-    link: { label: "Contact", href: "#contact" },
-  },
-];
+export const PHOTO: { src: string; alt: string; caption?: string; place?: string } = {
+  src: "/images/anuj.jpg",
+  alt: "Anuj Srivastava outdoors in the hills",
+};
 
 /** Roles that flip in the hero line "I build …". */
 export const BUILDS = ["map data pipelines at HERE", "BankXL, a live SaaS", "websites for clients", "tools that save hours"];

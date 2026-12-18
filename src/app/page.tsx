@@ -12,7 +12,6 @@ import { Wins } from "@/components/signal/wins";
 import { Work } from "@/components/signal/work";
 import {
   ACHIEVEMENTS,
-  ASK,
   BUILDS,
   CONTACT_NOTE,
   CURRENT,
@@ -21,6 +20,7 @@ import {
   ISA_COUNTRIES,
   JOURNEY,
   LEETCODE,
+  PHOTO,
   PROFILE,
   PROJECTS,
   SITES,
@@ -46,13 +46,13 @@ export default async function Page() {
     <Toasts>
       <Header name={PROFILE.name} email={PROFILE.email} resume={PROFILE.resume} socials={SOCIALS} />
       <main id="about" className="overflow-x-clip">
-        <Hero profile={PROFILE} socials={SOCIALS} builds={BUILDS} />
+        <Hero profile={PROFILE} socials={SOCIALS} builds={BUILDS} headline="ADAS map production · freelance web developer" />
 
         <section className="relative pb-20 md:pb-28">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <Bento
-              ask={ASK}
               profile={PROFILE}
+              photo={PHOTO}
               route={ROUTE}
               current={{ company: CURRENT.company, title: CURRENT.title, team: CURRENT.team, programs: CURRENT.programs }}
               education={EDUCATION}
@@ -64,7 +64,7 @@ export default async function Page() {
         </section>
 
         <Section id="work">
-          <SectionHead n="01" label="Work" title="Things I've shipped" note="A live SaaS you can try right here, and the projects that came before it." />
+          <SectionHead n="01" label="Work" title="Things I've shipped" note="Pick a project. BankXL is live, and you can try it right here." />
           <Work projects={PROJECTS} />
           <div className="mt-20">
             <p className="sg-label mb-6 text-m-mute">Websites I&apos;ve designed and built</p>

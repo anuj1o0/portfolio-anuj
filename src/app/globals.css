@@ -26,14 +26,14 @@
   --border-strong: rgba(10, 10, 10, 0.16);
 }
 .dark {
-  --background: #0a0a0b;
-  --foreground: #f5f5f6;
-  --surface: #111113;
-  --surface-muted: #18181b;
-  --muted: #1c1c1f;
-  --muted-foreground: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --background: #0c0b0a;
+  --foreground: #f4efe7;
+  --surface: #161412;
+  --surface-muted: #1e1b18;
+  --muted: #221f1b;
+  --muted-foreground: #9e968a;
+  --border: rgba(255, 246, 232, 0.08);
+  --border-strong: rgba(255, 246, 232, 0.14);
 }
 /* ── End Wensity Base Tokens ── */
 
@@ -163,8 +163,8 @@
   --primitive-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 .dark {
-  --primitive-surface-elevated: #0f0f10;
-  --primitive-surface-overlay: #141415;
+  --primitive-surface-elevated: #14120f;
+  --primitive-surface-overlay: #191613;
   --primitive-surface-hover: color-mix(in srgb, var(--foreground) 5%, transparent);
   --primitive-surface-active: color-mix(in srgb, var(--foreground) 10%, transparent);
   --primitive-surface-selected: color-mix(in srgb, var(--foreground) 8%, transparent);
@@ -768,8 +768,8 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
 }
 /* ── End Wensity Primitive Tokens ── */
 /* ═════════════════ Signal design system ═════════════════
-   Near-black by night, soft paper by day, one spectrum accent
-   (cyan → indigo → violet → pink). Tokens are RGB triplets so Tailwind can
+   Soft paper by day (cyan → violet → pink accent), warm ink by night
+   (amber → coral → rose accent). Tokens are RGB triplets so Tailwind can
    apply opacity. The map tile reuses the same tokens. */
 :root {
   --m-bg: 246 246 249;
@@ -790,24 +790,26 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
   --m-sign: 4 120 87;
   --m-amber: 217 119 6;
 }
+/* Dark: warm ink and paper-white type, lit by an ember spectrum
+   (amber → coral → rose), with cool slate water on the map for contrast. */
 .dark {
-  --m-bg: 6 7 11;
-  --m-fg: 238 240 247;
-  --m-mute: 137 142 160;
-  --m-panel: 12 14 20;
-  --m-raise: 18 21 29;
-  --m-line: 255 255 255;
-  --m-route: 34 211 238;
-  --m-violet: 167 139 250;
-  --m-pink: 244 114 182;
-  --m-cyan: 34 211 238;
-  --m-road: 30 34 46;
-  --m-casing: 18 21 30;
-  --m-block: 11 13 19;
-  --m-water: 17 24 52;
-  --m-park: 13 28 30;
-  --m-sign: 16 185 129;
-  --m-amber: 167 139 250;
+  --m-bg: 12 11 10;
+  --m-fg: 244 239 231;
+  --m-mute: 158 150 138;
+  --m-panel: 22 20 18;
+  --m-raise: 30 27 24;
+  --m-line: 255 246 232;
+  --m-route: 255 179 87;
+  --m-violet: 255 128 92;
+  --m-pink: 244 92 126;
+  --m-cyan: 255 190 102;
+  --m-road: 40 36 32;
+  --m-casing: 24 22 19;
+  --m-block: 16 15 13;
+  --m-water: 24 33 42;
+  --m-park: 26 33 25;
+  --m-sign: 74 222 128;
+  --m-amber: 255 128 92;
 }
 
 @theme inline {
@@ -865,7 +867,8 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 30px 60px -36px rgb(0 0 0 / 0.45);
 }
 .dark .sg-card {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 80px -40px rgb(0 0 0 / 0.9);
+  background: linear-gradient(180deg, rgb(var(--m-panel)) 0%, rgb(var(--m-bg) / 0.9) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 246 232 / 0.06), 0 40px 80px -40px rgb(0 0 0 / 0.9);
 }
 .sg-card::before {
   content: "";
