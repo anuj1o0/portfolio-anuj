@@ -38,7 +38,7 @@ function StreetView({ site, index }: { site: Site; index: number }) {
             </span>
           </div>
         </a>
-        <div className="mt-4 flex items-start justify-between gap-4 px-1">
+        <div className="mt-4 flex flex-col gap-2 px-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-display text-2xl font-bold tracking-tight text-m-fg">{site.label}</h3>
@@ -51,7 +51,7 @@ function StreetView({ site, index }: { site: Site; index: number }) {
             target="_blank"
             rel="noreferrer"
             variant="slide"
-            className="mt-1.5 inline-flex shrink-0 items-center gap-1 text-[13.5px] font-bold text-m-fg"
+            className="inline-flex shrink-0 items-center self-start sm:mt-1.5 gap-1 text-[13.5px] font-bold text-m-fg"
           >
             {host(site.url)} <ArrowUpRight className="size-3.5" />
           </UnderlineAnimation>
@@ -63,7 +63,7 @@ function StreetView({ site, index }: { site: Site; index: number }) {
 
 export function Websites({ sites }: { sites: Site[] }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_1fr_0.62fr]">
+    <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
       {sites.map((s, i) => (
         <StreetView key={s.id} site={s} index={i} />
       ))}

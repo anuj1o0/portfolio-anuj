@@ -146,6 +146,16 @@ export type Site = {
 
 export const SITES: Site[] = [
   {
+    id: "team-soul",
+    label: "Team SouL",
+    title: "The 2026 Run",
+    description:
+      "A fan-made tribute to Team SouL's 2026 BGMI season: a particle wordmark, a page for every player, a trophy cabinet and an 80-second film that plays in the browser.",
+    image: "/images/sites/team-soul.webp",
+    url: "https://team-soul-app.vercel.app/",
+    kind: "Fan project",
+  },
+  {
     id: "bankxl",
     label: "BankXL",
     title: "Marketing site and app",
