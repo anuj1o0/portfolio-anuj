@@ -58,7 +58,7 @@ export default async function Page() {
             "90+ hours a month saved by automation",
             "20+ bank statement formats parsed",
             "9.15 CGPA",
-            "1700+ LeetCode rating · 650+ solved",
+            `${LEETCODE.rating}+ LeetCode rating · ${LEETCODE.solved}+ solved`,
           ]}
           photos={ME_PHOTOS}
           photoCaption="Off the clock"

@@ -50,7 +50,7 @@ export const EDUCATION = {
   cgpa: 9.15,
 };
 
-export const LEETCODE = { solved: 650, rating: 1700, handle: "Anuj_098", url: "https://leetcode.com/Anuj_098/" };
+export const LEETCODE = { solved: 750, rating: 1700, handle: "Anuj_098", url: "https://leetcode.com/Anuj_098/" };
 
 export type ProjectVisual = "bankxl" | "stock" | "quill" | "mood";
 
@@ -204,7 +204,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     title: "Competitive programming",
     metric: "1700+",
     metricLabel: "contest rating",
-    text: "650+ problems solved with a 1700+ contest rating.",
+    text: `${LEETCODE.solved}+ problems solved with a ${LEETCODE.rating}+ contest rating.`,
   },
 ];
 
