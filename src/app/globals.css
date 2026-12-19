@@ -1080,19 +1080,22 @@ input[type="radio"][aria-hidden="true"][tabindex="-1"] {
 .dark .wx[data-kind="clear"] .wx-cloud, .dark .wx[data-kind="partly"] .wx-cloud { opacity: 0.22 !important; }
 @keyframes wx-drift { from { transform: translateX(-30vw); } to { transform: translateX(115vw); } }
 
+/* One flat disc with a single pale ring. On wide screens it rises from behind the polaroids. */
 .wx-sun {
-  position: absolute; top: var(--orb-top); right: var(--orb-right); width: clamp(64px, 8vw, 104px); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, #fff3c4, #ffd166 55%, #ffb347);
-  box-shadow: 0 0 60px 20px rgb(255 200 90 / 0.55), 0 0 180px 80px rgb(255 190 90 / 0.3);
-  animation: wx-pulse 6s ease-in-out infinite;
+  position: absolute; top: 148px; right: 34px; width: 78px; aspect-ratio: 1; border-radius: 50%;
+  background: #ffc94d; box-shadow: 0 0 0 14px rgb(255 243 201 / 0.4);
+  animation: sun-rise 1.4s cubic-bezier(.2,.7,.2,1) both;
 }
-.dark .wx-sun { box-shadow: 0 0 60px 18px rgb(255 180 90 / 0.4), 0 0 200px 90px rgb(255 160 80 / 0.16); }
-@keyframes wx-pulse { 50% { transform: scale(1.05); } }
+.dark .wx-sun { background: #f7b955; box-shadow: 0 0 0 14px rgb(255 208 138 / 0.12); }
+@media (min-width: 1024px) {
+  .wx-sun { top: 206px; right: calc(max(2rem, 50vw - 34rem) + 92px); width: 210px; box-shadow: 0 0 0 26px rgb(255 243 201 / 0.4); }
+  .dark .wx-sun { box-shadow: 0 0 0 26px rgb(255 208 138 / 0.1); }
+}
+@keyframes sun-rise { from { transform: translateY(60px); } to { transform: none; } }
 
 .wx-moon {
   position: absolute; top: var(--orb-top); right: var(--orb-right); width: clamp(56px, 6.5vw, 84px); aspect-ratio: 1; border-radius: 50%;
   box-shadow: inset -20px 8px 0 0 #fff6df; transform: rotate(-20deg);
-  filter: drop-shadow(0 0 18px rgb(255 240 200 / 0.55));
 }
 .wx-star { position: absolute; border-radius: 50%; background: #fff; animation: wx-twinkle ease-in-out infinite; }
 @keyframes wx-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
