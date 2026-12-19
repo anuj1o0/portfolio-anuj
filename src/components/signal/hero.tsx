@@ -3,6 +3,7 @@
 import { BrandIcon } from "@/components/icons";
 import { CoolButton } from "@/components/wensity/cool-button";
 import { CopyButton } from "@/components/wensity/copy-button";
+import { MorphingShapeBackground } from "@/components/wensity/morphing-shape-background";
 import { TextWordFlip } from "@/components/wensity/text-word-flip";
 import { UnderlineAnimation } from "@/components/wensity/underline-animation";
 import type { Photo, Social } from "@/data/resume";
@@ -12,7 +13,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Gallery } from "./gallery";
 import { useNotify } from "./toasts";
 import { EASE, useLocalTime } from "./ui";
-import { PREVIEWS, useMumbaiWeather, WeatherCat, WeatherIcon, WeatherSky, type Scene } from "./weather";
 
 function Rise({ children, delay, className }: { children: ReactNode; delay: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -187,20 +187,21 @@ export function Hero({
   const [open, setOpen] = useState<string | null>(null);
   useLiveType(nameRef);
 
-  // 0 shows the real weather; 1..n flip through the previews.
-  const weather = useMumbaiWeather();
-  const [step, setStep] = useState(0);
-  const preview = step > 0 ? PREVIEWS[step - 1] : null;
-  const scene: Scene | null = preview ? { ...preview, temp: null, live: false } : weather;
-  const nextWeather = () => setStep((n) => (n + 1) % (PREVIEWS.length + 1));
-
   return (
     <section className="relative isolate overflow-hidden">
+      <MorphingShapeBackground
+        grain
+        className="!absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
+        blobs={[
+          { color: "rgb(var(--m-cyan) / 0.5)", size: 0.5, top: -18, left: 48, blur: 110, opacity: 0.5, duration: 24 },
+          { color: "rgb(var(--m-violet) / 0.5)", size: 0.55, top: 8, left: 70, blur: 120, opacity: 0.45, duration: 28, reverse: true },
+          { color: "rgb(var(--m-pink) / 0.4)", size: 0.4, top: 40, left: -8, blur: 120, opacity: 0.3, duration: 32 },
+        ]}
+      />
+      <div className="sg-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(70%_60%_at_70%_20%,black,transparent)]" />
       <Gallery albums={[{ id: "me", title: "Off the clock", photos }]} open={open} onClose={() => setOpen(null)} />
 
-      <div className="wx-ink relative">
-      <WeatherSky scene={scene} />
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-8 md:pb-20 md:pt-36">
+      <div className="mx-auto max-w-6xl px-5 pt-28 md:px-8 md:pt-36">
         <Rise delay={0} className="sg-label flex items-center justify-between gap-4 text-m-mute">
           <span className="flex items-center gap-2.5">
             <span className="relative flex size-2">
@@ -209,23 +210,8 @@ export function Hero({
             </span>
             Open to freelance work
           </span>
-          <span className="flex items-center gap-3">
-            <span className="hidden md:inline">
-              {profile.location} · <LiveClock timeZone={profile.timeZone} label={profile.tzLabel} />
-            </span>
-            {scene && (
-              <button
-                type="button"
-                onClick={nextWeather}
-                title={preview ? "Previewing. Click for the next sky" : "The sky follows the weather in Mumbai. Click to preview others"}
-                className="wx-chip inline-flex h-8 items-center gap-2 whitespace-nowrap rounded-full px-3 font-sans text-[12.5px] font-semibold normal-case tracking-normal text-m-fg"
-              >
-                <WeatherIcon scene={scene} className="size-4" />
-                <span aria-live="polite">
-                  {preview ? `Preview: ${scene.label}` : scene.temp === null ? "Mumbai sky" : `${scene.temp}° ${scene.label}`}
-                </span>
-              </button>
-            )}
+          <span className="hidden sm:inline">
+            {profile.location} · <LiveClock timeZone={profile.timeZone} label={profile.tzLabel} />
           </span>
         </Rise>
 
@@ -263,13 +249,7 @@ export function Hero({
           </div>
         </div>
 
-        <div className="relative mt-16 md:mt-[4.5rem]">
-          {scene && (
-            <div className="absolute bottom-full right-0 z-10 md:right-[17%]">
-              <WeatherCat scene={scene} onClick={nextWeather} />
-            </div>
-          )}
-        <Rise delay={0.55} className="flex flex-col gap-6 border-t border-m-fg/20 pt-7 md:flex-row md:items-center md:justify-between">
+        <Rise delay={0.55} className="mt-12 flex flex-col gap-6 border-t m-hair pt-7 md:mt-14 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-3">
             <CoolButton href="#work" className="text-[15px] font-semibold">
               <span className="inline-flex items-center gap-2 whitespace-nowrap">
@@ -297,11 +277,9 @@ export function Hero({
             ))}
           </ul>
         </Rise>
-        </div>
-      </div>
       </div>
 
-      <Rise delay={0.75} className="sg-marquee-wrap border-b m-hair py-4">
+      <Rise delay={0.75} className="sg-marquee-wrap mt-12 border-y m-hair py-4 md:mt-14">
         <ul className="sg-marquee" aria-label="Highlights">
           {[0, 1].map((copy) =>
             proof.map((p) => (

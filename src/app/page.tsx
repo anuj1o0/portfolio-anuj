@@ -64,11 +64,10 @@ export default async function Page() {
           photoCaption="Off the clock"
         />
 
-        <section className="relative pb-20 md:pb-28">
+        <section className="relative pb-20 pt-6 md:pb-28 md:pt-8">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <Bento
               profile={PROFILE}
-              photos={ME_PHOTOS}
               trips={TRIPS}
               route={ROUTE}
               current={{ company: CURRENT.company, title: CURRENT.title, team: CURRENT.team, programs: CURRENT.programs }}

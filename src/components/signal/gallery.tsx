@@ -31,9 +31,9 @@ function Slide({ photo, eager }: { photo: Photo; eager: boolean }) {
   );
 }
 
-function Viewer({ albums, start, onClose }: { albums: Album[]; start: string; onClose: () => void }) {
+function Viewer({ albums, start, startIndex, onClose }: { albums: Album[]; start: string; startIndex: number; onClose: () => void }) {
   const [albumId, setAlbumId] = useState(start);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(startIndex);
   const album = albums.find((a) => a.id === albumId) ?? albums[0];
   const count = album.photos.length;
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -160,12 +160,12 @@ function Viewer({ albums, start, onClose }: { albums: Album[]; start: string; on
 }
 
 /** A full-screen photo viewer. Rendered into <body> so no card clips it. */
-export function Gallery({ albums, open, onClose }: { albums: Album[]; open: string | null; onClose: () => void }) {
+export function Gallery({ albums, open, openIndex = 0, onClose }: { albums: Album[]; open: string | null; openIndex?: number; onClose: () => void }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 0);
     return () => clearTimeout(t);
   }, []);
   if (!mounted) return null;
-  return createPortal(<AnimatePresence>{open && <Viewer key="viewer" albums={albums} start={open} onClose={onClose} />}</AnimatePresence>, document.body);
+  return createPortal(<AnimatePresence>{open && <Viewer key="viewer" albums={albums} start={open} startIndex={openIndex} onClose={onClose} />}</AnimatePresence>, document.body);
 }

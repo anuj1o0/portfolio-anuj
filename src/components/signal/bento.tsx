@@ -1,12 +1,12 @@
 "use client";
 
 import { CityMap, type MapTrip, type Waypoint } from "@/components/map/city";
-import { Carousel, CarouselContent, CarouselDots, CarouselItem } from "@/components/wensity/carousel";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/wensity/carousel";
 import { NumberTicker } from "@/components/wensity/count-up-animation";
 import { GitHubActivityGrid, type ActivityDay } from "@/components/wensity/github-activity-grid";
 import { CircularProgress } from "@/components/wensity/progress";
 import { TextGlitch } from "@/components/wensity/text-glitch";
-import type { Photo, Trip } from "@/data/resume";
+import type { Trip } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Camera, Clock, Expand, GraduationCap, Moon, Sun, Zap } from "lucide-react";
@@ -101,18 +101,21 @@ function MapTile({
 }
 
 /** A slideshow of my photos; tap to open them full screen. */
-function PhotoTile({ photos, onOpen }: { photos: Photo[]; onOpen: () => void }) {
+/** Every trip photo in one slideshow. The trip tabs fill up as their photos play. */
+function TripsTile({ trips, onOpen }: { trips: Trip[]; onOpen: (trip: string, index: number) => void }) {
   const [index, setIndex] = useState(0);
+  const slides = useMemo(() => trips.flatMap((trip) => trip.photos.map((photo, at) => ({ trip, photo, at }))), [trips]);
+  const now = slides[index] ?? slides[0];
   return (
     <div className="group relative h-full min-h-[440px] overflow-hidden lg:min-h-[500px]">
-      <Carousel index={index} onIndexChange={setIndex} loop autoplay autoplayInterval={4500} pauseOnHover aria-label="Photos of me" className="dark absolute inset-0">
+      <Carousel index={index} onIndexChange={setIndex} loop autoplay autoplayInterval={4500} pauseOnHover aria-label="Photos from my trips" className="dark absolute inset-0">
         <CarouselContent className="size-full rounded-none">
-          {photos.map((p, i) => (
-            <CarouselItem key={p.src}>
-              <button type="button" onClick={onOpen} aria-label={`Open photo: ${p.alt}`} className="relative block size-full cursor-zoom-in overflow-hidden">
+          {slides.map(({ trip, photo, at }, i) => (
+            <CarouselItem key={photo.src}>
+              <button type="button" onClick={() => onOpen(trip.id, at)} aria-label={`Open photo: ${photo.alt}, ${trip.place}`} className="relative block size-full cursor-zoom-in overflow-hidden">
                 <motion.img
-                  src={p.src}
-                  alt={p.alt}
+                  src={photo.src}
+                  alt={photo.alt}
                   draggable={false}
                   loading={i === 0 ? "eager" : "lazy"}
                   initial={{ scale: 1.08 }}
@@ -124,15 +127,40 @@ function PhotoTile({ photos, onOpen }: { photos: Photo[]; onOpen: () => void }) 
             </CarouselItem>
           ))}
         </CarouselContent>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/80 to-transparent" />
         <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
-          <Camera className="size-3.5" /> Off the clock
+          <Camera className="size-3.5" /> Trips this year
         </span>
-        <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
-          <CarouselDots className="rounded-full bg-black/30 px-2 py-1 backdrop-blur-md" />
-          <button type="button" onClick={onOpen} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/25">
-            <Expand className="size-3.5" /> View all
-          </button>
+        <button
+          type="button"
+          onClick={() => onOpen(now.trip.id, now.at)}
+          aria-label={`View all photos from ${now.trip.place}`}
+          className="absolute right-4 top-4 grid size-8 place-items-center rounded-full bg-black/35 text-white backdrop-blur-md transition-colors hover:bg-black/60"
+        >
+          <Expand className="size-3.5" />
+        </button>
+        <div className="absolute inset-x-4 bottom-4 flex gap-4">
+          {trips.map((trip) => {
+            const active = trip.id === now.trip.id;
+            return (
+              <button
+                key={trip.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setIndex(slides.findIndex((s) => s.trip.id === trip.id))}
+                className={cn("flex-1 text-left text-white transition-opacity", active ? "opacity-100" : "opacity-60 hover:opacity-90")}
+              >
+                <span className="block font-display text-[1.15rem] font-bold leading-tight">{trip.place}</span>
+                <span className="mt-0.5 block text-[12.5px] tabular-nums text-white/80">{active ? `${trip.when} · ${now.at + 1}/${trip.photos.length}` : trip.when}</span>
+                <span className="mt-2.5 block h-[3px] overflow-hidden rounded-full bg-white/25">
+                  <span
+                    className="block h-full origin-left rounded-full bg-white transition-transform duration-500"
+                    style={{ transform: `scaleX(${active ? (now.at + 1) / trip.photos.length : 0})` }}
+                  />
+                </span>
+              </button>
+            );
+          })}
         </div>
       </Carousel>
     </div>
@@ -165,7 +193,6 @@ function GitHubTile({ days, total, user }: { days: ActivityDay[]; total: number;
 
 export function Bento({
   profile,
-  photos,
   trips,
   route,
   current,
@@ -175,7 +202,6 @@ export function Bento({
   githubUser,
 }: {
   profile: { avatar: string; location: string; timeZone: string; tzOffset: string };
-  photos: Photo[];
   trips: Trip[];
   route: Waypoint[];
   current: { company: string; title: string; team: string; programs: string[] };
@@ -184,17 +210,16 @@ export function Bento({
   activity: { days: ActivityDay[]; total: number } | null;
   githubUser: string;
 }) {
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<{ trip: string; index: number } | null>(null);
   const mapTrips = useMemo<MapTrip[]>(
     () => trips.map((t) => ({ id: t.id, x: t.pin.x, y: t.pin.y, place: t.place, when: t.when, count: t.photos.length, covers: t.photos.slice(0, 3).map((p) => p.thumb) })),
     [trips]
   );
   const tripAlbums = useMemo<Album[]>(() => trips.map((t) => ({ id: t.id, title: t.place, subtitle: t.region, when: t.when, photos: t.photos })), [trips]);
-  const meAlbum = useMemo<Album[]>(() => [{ id: "me", title: "Off the clock", photos }], [photos]);
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
-      <Gallery albums={open === "me" ? meAlbum : tripAlbums} open={open} onClose={() => setOpen(null)} />
+      <Gallery albums={tripAlbums} open={open?.trip ?? null} openIndex={open?.index} onClose={() => setOpen(null)} />
       <svg width="0" height="0" className="absolute" aria-hidden>
         <defs>
           <linearGradient id="cgpa-grad" x1="0" y1="0" x2="1" y2="1">
@@ -206,11 +231,11 @@ export function Bento({
       </svg>
 
       <Tile className="sm:col-span-2 lg:col-span-8">
-        <MapTile points={route} avatar={profile.avatar} {...current} trips={mapTrips} onTrip={setOpen} />
+        <MapTile points={route} avatar={profile.avatar} {...current} trips={mapTrips} onTrip={(trip) => setOpen({ trip, index: 0 })} />
       </Tile>
 
       <Tile className="sm:col-span-2 lg:col-span-4" delay={0.08}>
-        <PhotoTile photos={photos} onOpen={() => setOpen("me")} />
+        <TripsTile trips={trips} onOpen={(trip, index) => setOpen({ trip, index })} />
       </Tile>
 
       <Tile className="sm:col-span-2 lg:col-span-5" delay={0.05}>
