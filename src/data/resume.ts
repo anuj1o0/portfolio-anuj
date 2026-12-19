@@ -6,7 +6,7 @@ export const PROFILE = {
   name: "Anuj Srivastava",
   firstName: "Anuj",
   lastName: "Srivastava",
-  url: "https://www.anuj.tech",
+  url: "https://portfolio-anuj-seven.vercel.app",
   location: "Mumbai, India",
   timeZone: "Asia/Kolkata",
   tzLabel: "IST",
